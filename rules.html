@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reported Speech — Непряма мова</title>
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --primary: #1e40af;
+      --primary-light: #dbeafe;
+      --direct-bg: #fff7ed;
+      --direct-border: #f97316;
+      --direct-text: #9a3412;
+      --reported-bg: #f0fdf4;
+      --reported-border: #22c55e;
+      --reported-text: #166534;
+      --warn-bg: #fefce8;
+      --warn-border: #eab308;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 12px 36px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 20px 18px;
+      border-radius: 14px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.2);
+    }
+
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.18rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 6px;
+    }
+
+    p {
+      margin: 0 0 10px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Виділення термінів та слів */
+    .term {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .kw {
+      font-family: "Consolas", "Courier New", monospace;
+      font-weight: 700;
+      background-color: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.95em;
+    }
+
+    .hl-change {
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+
+    /* Блоки прикладів з табуляцією (відступом) */
+    .example-box {
+      margin: 10px 0 14px 10px;
+      padding-left: 12px;
+      border-left: 3px solid #94a3b8;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ex-line {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+    }
+
+    .ex-direct {
+      background-color: var(--direct-bg);
+      border-left: 4px solid var(--direct-border);
+    }
+
+    .ex-reported {
+      background-color: var(--reported-bg);
+      border-left: 4px solid var(--reported-border);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .badge-direct {
+      background-color: #ffedd5;
+      color: var(--direct-text);
+    }
+
+    .badge-reported {
+      background-color: #dcfce7;
+      color: var(--reported-text);
+    }
+
+    .en {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
+
+    .ua {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 2px;
+    }
+
+    /* Таблиця узгодження часів */
+    .tense-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tense-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #f8fafc;
+    }
+
+    .tense-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      background-color: #e2e8f0;
+      padding: 7px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .tense-from {
+      color: var(--direct-text);
+    }
+
+    .tense-arrow {
+      color: var(--muted);
+      font-weight: 900;
+    }
+
+    .tense-to {
+      color: var(--reported-text);
+    }
+
+    .tense-examples {
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tense-row {
+      padding-left: 8px;
+      font-size: 0.96rem;
+    }
+
+    .tense-row--direct {
+      border-left: 3px solid var(--direct-border);
+    }
+
+    .tense-row--reported {
+      border-left: 3px solid var(--reported-border);
+    }
+
+    /* Списки винятків */
+    .rule-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .rule-list > li {
+      margin-bottom: 14px;
+    }
+
+    .rule-list > li:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-note {
+      background-color: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    @media (min-width: 600px) {
+      body {
+        padding: 24px 16px 48px;
+        font-size: 17px;
+      }
+
+      header h1 {
+        font-size: 1.8rem;
+      }
+
+      .card {
+        padding: 22px 24px;
+      }
+
+      .example-box {
+        margin-left: 18px;
+      }
+    }
+        .nav-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .nav-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .nav-btn--home {
+      background-color: #ffffff;
+      color: var(--primary);
+      border: 1px solid #93c5fd;
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+
+    .nav-btn--home:hover {
+      background-color: #f8fafc;
+    }
+
+    .nav-btn--test {
+      background-color: #2c6e49;
+      color: #ffffff;
+      border: 1px solid #1b4332;
+      box-shadow: 0 3px 0 #1b4332;
+    }
+
+    .nav-btn--test:hover {
+      background-color: #23583a;
+    }
+
+    @media (min-width: 600px) {
+      .nav-actions {
+        flex-direction: row;
+      }
+    }
+    /* Кнопка тренування всередині карток правил */
+    .practice-link-wrap {
+      padding: 8px 12px 10px;
+      background-color: #f1f5f9;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .practice-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      background-color: #ffffff;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      text-decoration: none;
+      box-shadow: 0 2px 0 #cbd5e1;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      touch-action: manipulation;
+    }
+
+    .practice-btn:hover {
+      background-color: #eff6ff;
+    }
+
+    .practice-btn:active {
+      transform: translateY(1px);
+      box-shadow: none;
+    }
+
+    .practice-btn--section {
+      margin-top: 14px;
+      min-height: 46px;
+      font-size: 0.98rem;
+      background-color: #eff6ff;
+      border-color: #60a5fa;
+    }
+
+    @media (min-width: 600px) {
+      .practice-btn {
+        width: auto;
+      }
+
+      .practice-btn--section {
+        width: 100%;
+      }
+    }
+    .test-gate-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .nav-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .nav-btn--home {
+      background-color: #ffffff;
+      color: var(--primary);
+      border: 1px solid #93c5fd;
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+
+    .nav-btn--home:hover {
+      background-color: #f8fafc;
+    }
+
+    .nav-btn--test {
+      background-color: #2b333b;
+      color: #ffe082;
+      border: 1px solid #14191e;
+      box-shadow: 0 3px 0 #14191e;
+    }
+
+    .nav-btn--test:hover {
+      background-color: #1f252b;
+    }
+
+    #studentGate {
+      display: none;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    #studentGate.is-open {
+      display: block;
+    }
+
+    .gate-hint {
+      margin: 0 0 12px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .gate-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gate-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid #7a8694;
+      border-radius: 8px;
+    }
+
+    .gate-submit {
+      margin-top: 10px;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      background-color: #2c6e49;
+      border: 1px solid #1b4332;
+      border-radius: 10px;
+      box-shadow: 0 3px 0 #1b4332;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .gate-submit:hover {
+      background-color: #23583a;
+    }
+
+    .gate-submit:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .gate-error {
+      display: none;
+      margin: 8px 0 0;
+      font-size: 0.9rem;
+      color: #8a1c36;
+      font-weight: 600;
+    }
+
+    @media (min-width: 600px) {
+      .nav-actions,
+      .gate-fields {
+        flex-direction: row;
+      }
+
+      #studentName {
+        flex: 2;
+      }
+
+      #studentClass {
+        flex: 1;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Reported Speech</h1>
+      <p>Основні правила побудови непрямої мови в англійській мові</p>
+    </header>
+
+    <!-- 1. Загальні поняття -->
+    <section class="card">
+      <h2>1. Пряма та непряма мова</h2>
+      <p><span class="term">Пряма мова</span> — це точне відтворення слів автора, де ми використовуємо лапки <span class="kw">‘ ’</span>.</p>
+      <p><span class="term">Непряма мова</span> — це передання змісту прямої мови, а не її дослівне відтворення. У непрямій мові можна вживати або опускати сполучник <span class="kw">that</span>. Як із прямою, так і з непрямою мовою можемо вживати дієслова <span class="kw">say</span> і <span class="kw">tell</span>.</p>
+
+      <div class="example-box">
+        <div class="ex-line ex-direct">
+          <span class="badge badge-direct">Пряма</span>
+          <span class="en">Rob said, ‘I am sure.’</span>
+          <span class="ua">Роб сказав: «Я впевнений».</span>
+        </div>
+        <div class="ex-line ex-reported">
+          <span class="badge badge-reported">Непряма</span>
+          <span class="en">Rob said <span class="hl-change">(that)</span> he <span class="hl-change">was</span> sure.</span>
+          <span class="ua">Роб сказав, що він упевнений.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Дієслова say та tell -->
+    <section class="card">
+      <h2>2. Вживання дієслів say та tell</h2>
+      <p>Ми вживаємо дієслово <span class="kw">say</span>, коли <strong>немає</strong> прямого додатка (не вказано, кому саме сказали):</p>
+
+      <div class="example-box">
+        <div class="ex-line ex-direct">
+          <span class="badge badge-direct">Пряма</span>
+          <span class="en">Anita <span class="hl-change">said</span>, ‘It will be great!’</span>
+        </div>
+        <div class="ex-line ex-reported">
+          <span class="badge badge-reported">Непряма</span>
+          <span class="en">Anita <span class="hl-change">said</span> it would be great.</span>
+        </div>
+      </div>
+
+      <p>Коли <strong>є</strong> прямий додаток (вказано адресата), ми вживаємо дієслово <span class="kw">tell</span> або <span class="kw">say</span> із часткою <span class="kw">to</span>:</p>
+
+      <div class="example-box">
+        <div class="ex-line ex-direct">
+          <span class="badge badge-direct">Пряма</span>
+          <span class="en">Tony <span class="hl-change">told Emma</span>, ‘I will call you.’</span>
+        </div>
+        <div class="ex-line ex-reported">
+          <span class="badge badge-reported">Непряма</span>
+          <span class="en">Tony <span class="hl-change">told Emma</span> that he would call her.</span>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <div class="ex-line ex-direct">
+          <span class="badge badge-direct">Пряма</span>
+          <span class="en">Jane <span class="hl-change">said to me</span>, ‘We will help you.’</span>
+        </div>
+        <div class="ex-line ex-reported">
+          <span class="badge badge-reported">Непряма</span>
+          <span class="en">Jane <span class="hl-change">said to me</span> they would help me.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Заміна займенників -->
+    <section class="card">
+      <h2>3. Зміна займенників</h2>
+      <p>У непрямій мові <strong>особові</strong> та <strong>присвійні займенники</strong>, а також <strong>присвійні прикметники</strong> зазнають змін відповідно до змісту речення:</p>
+
+      <div class="example-box">
+        <div class="ex-line ex-direct">
+          <span class="badge badge-direct">Пряма</span>
+          <span class="en">‘<span class="hl-change">I</span> will invite <span class="hl-change">my</span> family,’ Josh said.</span>
+        </div>
+        <div class="ex-line ex-reported">
+          <span class="badge badge-reported">Непряма</span>
+          <span class="en">Josh said <span class="hl-change">he</span> would invite <span class="hl-change">his</span> family.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Узгодження часів -->
+        
+    <section class="card">
+      <h2>4. Зміна часів і модальних дієслів</h2>
+      <div class="highlight-note">
+        Коли між почутою прямою мовою і її переданням непрямою мовою минає багато часу, ми вживаємо дієслова <span class="kw">say</span> або <span class="kw">tell</span> у минулому часі (<span class="kw">said</span> і <span class="kw">told</span> відповідно), а часи і модальні дієслова змінюємо так:
+      </div>
+
+      <div class="tense-list">
+        <div class="tense-item">
+          <div class="tense-header">
+            <span class="tense-from">Present Simple</span>
+            <span class="tense-arrow">➜</span>
+            <span class="tense-to">Past Simple</span>
+          </div>
+          <div class="tense-examples">
+            <div class="tense-row tense-row--direct en">Jane said, ‘I <span class="hl-change">want</span> popcorn.’</div>
+            <div class="tense-row tense-row--reported en">Jane said she <span class="hl-change">wanted</span> popcorn.</div>
+          </div>
+          <div class="practice-link-wrap">
+            <a href="1.html" class="practice-btn">Потренувати: Present Simple → Past Simple →</a>
+          </div>
+        </div>
+
+        <div class="tense-item">
+          <div class="tense-header">
+            <span class="tense-from">Present Continuous</span>
+            <span class="tense-arrow">➜</span>
+            <span class="tense-to">Past Continuous</span>
+          </div>
+          <div class="tense-examples">
+            <div class="tense-row tense-row--direct en">Eddy said, ‘I <span class="hl-change">am watching</span> TV.’</div>
+            <div class="tense-row tense-row--reported en">Eddy said he <span class="hl-change">was watching</span> TV.</div>
+          </div>
+          <div class="practice-link-wrap">
+            <a href="6.html" class="practice-btn">Потренувати: Present Continuous → Past Continuous →</a>
+          </div>
+        </div>
+
+        <div class="tense-item">
+          <div class="tense-header">
+            <span class="tense-from">Past Simple</span>
+            <span class="tense-arrow">➜</span>
+            <span class="tense-to">Past Perfect</span>
+          </div>
+          <div class="tense-examples">
+            <div class="tense-row tense-row--direct en">We said to you, ‘We <span class="hl-change">saw</span> the show.’</div>
+            <div class="tense-row tense-row--reported en">We said to you we <span class="hl-change">had seen</span> the show.</div>
+          </div>
+          <div class="practice-link-wrap">
+            <a href="45.html" class="practice-btn">Потренувати: Past Simple → Past Perfect →</a>
+          </div>
+        </div>
+
+        <div class="tense-item">
+          <div class="tense-header">
+            <span class="tense-from">Present Perfect</span>
+            <span class="tense-arrow">➜</span>
+            <span class="tense-to">Past Perfect</span>
+          </div>
+          <div class="tense-examples">
+            <div class="tense-row tense-row--direct en">I said, ‘I <span class="hl-change">have changed</span> my password.’</div>
+            <div class="tense-row tense-row--reported en">I said I <span class="hl-change">had changed</span> my password.</div>
+          </div>
+          <div class="practice-link-wrap">
+            <a href="21.html" class="practice-btn">Потренувати: Present Perfect → Past Perfect →</a>
+          </div>
+        </div>
+
+        <div class="tense-item">
+          <div class="tense-header">
+            <span class="tense-from">Future Simple (will)</span>
+            <span class="tense-arrow">➜</span>
+            <span class="tense-to">would</span>
+          </div>
+          <div class="tense-examples">
+            <div class="tense-row tense-row--direct en">They said, ‘We <span class="hl-change">will</span> leave.’</div>
+            <div class="tense-row tense-row--reported en">They said they <span class="hl-change">would</span> leave.</div>
+          </div>
+          <div class="practice-link-wrap">
+            <a href="32.html" class="practice-btn">Потренувати: will → would →</a>
+          </div>
+        </div>
+
+        <div class="tense-item">
+          <div class="tense-header">
+            <span class="tense-from">can</span>
+            <span class="tense-arrow">➜</span>
+            <span class="tense-to">could</span>
+          </div>
+          <div class="tense-examples">
+            <div class="tense-row tense-row--direct en">You told Ed, ‘I <span class="hl-change">can</span> fix everything.’</div>
+            <div class="tense-row tense-row--reported en">You told Ed you <span class="hl-change">could</span> fix everything.</div>
+          </div>
+          <div class="practice-link-wrap">
+            <a href="39.html" class="practice-btn">Потренувати: can → could →</a>
+          </div>
+        </div>
+
+        <div class="tense-item">
+          <div class="tense-header">
+            <span class="tense-from">may</span>
+            <span class="tense-arrow">➜</span>
+            <span class="tense-to">might</span>
+          </div>
+          <div class="tense-examples">
+            <div class="tense-row tense-row--direct en">Helen said to me, ‘I <span class="hl-change">may</span> be late.’</div>
+            <div class="tense-row tense-row--reported en">Helen said to me she <span class="hl-change">might</span> be late.</div>
+          </div>
+          <div class="practice-link-wrap">
+            <a href="37.html" class="practice-btn">Потренувати: may → might →</a>
+          </div>
+        </div>
+
+        <div class="tense-item">
+          <div class="tense-header">
+            <span class="tense-from">must</span>
+            <span class="tense-arrow">➜</span>
+            <span class="tense-to">had to</span>
+          </div>
+          <div class="tense-examples">
+            <div class="tense-row tense-row--direct en">‘We <span class="hl-change">must</span> go,’ Chris and Mia said.</div>
+            <div class="tense-row tense-row--reported en">Chris and Mia said that they <span class="hl-change">had to</span> go.</div>
+          </div>
+          <div class="practice-link-wrap">
+            <a href="30.html" class="practice-btn">Потренувати: must → had to →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+       <!-- 5. Винятки -->
+    <section class="card">
+      <h2>5. Коли часові форми НЕ змінюємо</h2>
+      <p>Ми <strong>не змінюємо</strong> часові форми у непрямій мові у трьох випадках:</p>
+
+      <ul class="rule-list">
+        <li>
+          Коли дієслово <span class="kw">say</span> / <span class="kw">tell</span> ужите в <strong>теперішньому</strong> або <strong>майбутньому</strong> часі, а також у <strong>Present Perfect</strong>:
+          <div class="example-box">
+            <div class="ex-line ex-direct en">Patrick <span class="hl-change">says</span>, ‘I love talk shows.’</div>
+            <div class="ex-line ex-reported en">Patrick <span class="hl-change">says</span> he loves talk shows.</div>
+          </div>
+          <div class="example-box">
+            <div class="ex-line ex-direct en">Adam <span class="hl-change">will say</span>, ‘I can’t do it.’</div>
+            <div class="ex-line ex-reported en">Adam <span class="hl-change">will say</span> he can’t do it.</div>
+          </div>
+          <div class="example-box">
+            <div class="ex-line ex-direct en">They <span class="hl-change">have told</span> Lee, ‘We like your idea!’</div>
+            <div class="ex-line ex-reported en">They <span class="hl-change">have told</span> Lee that they like his idea.</div>
+          </div>
+        </li>
+
+        <li>
+          Коли дієслово у прямій мові вжите у <strong>Past Perfect</strong>:
+          <div class="example-box">
+            <div class="ex-line ex-direct en">Sue said, ‘I <span class="hl-change">had left</span> by 2 pm.’</div>
+            <div class="ex-line ex-reported en">Sue said she <span class="hl-change">had left</span> by 2 pm.</div>
+          </div>
+        </li>
+
+        <li>
+          Коли у прямій мові маємо модальні дієслова <span class="kw">could</span>, <span class="kw">might</span>, <span class="kw">should</span>, <span class="kw">would</span> або <span class="kw">used to</span>:
+          <div class="example-box">
+            <div class="ex-line ex-direct en">‘You <span class="hl-change">should</span> be careful,’ Ben said to Ann.</div>
+            <div class="ex-line ex-reported en">Ben said to Ann that she <span class="hl-change">should</span> be careful.</div>
+          </div>
+          <div class="example-box">
+            <div class="ex-line ex-direct en">‘I <span class="hl-change">used to</span> listen to the radio,’ Pam said.</div>
+            <div class="ex-line ex-reported en">Pam said she <span class="hl-change">used to</span> listen to the radio.</div>
+          </div>
+        </li>
+      </ul>
+
+      <a href="21.html" class="practice-btn practice-btn--section">Потренувати: речення без зміни часу →</a>
+    </section>
+
+    <!-- 6. Непрямі запитання -->
+    <section class="card">
+      <h2>6. Непрямі запитання (Reported Questions)</h2>
+      <p>У непрямих запитаннях ми використовуємо дієслово <span class="kw">ask</span> (запитувати), змінюємо порядок слів на <strong>прямий</strong> (підмет + присудок, як у розповідному реченні), не вживаємо допоміжні дієслова <span class="kw">do / does / did</span> і ставимо в кінці <strong>крапку</strong> замість знака питання.</p>
+
+      <ul class="rule-list">
+        <li>
+          <strong>Загальні запитання</strong> (на які можна відповісти «так» або «ні») приєднуємо за допомогою сполучників <span class="kw">if</span> або <span class="kw">whether</span> («чи»):
+          <div class="example-box">
+            <div class="ex-line ex-direct en">Mom asked me, ‘<span class="hl-change">Are you listening</span> to music?’</div>
+            <div class="ex-line ex-reported en">Mom asked me <span class="hl-change">if / whether I was listening</span> to music.</div>
+          </div>
+          <div class="example-box">
+            <div class="ex-line ex-direct en">He asked Ann, ‘<span class="hl-change">Do you like</span> coffee?’</div>
+            <div class="ex-line ex-reported en">He asked Ann <span class="hl-change">if / whether she liked</span> coffee.</div>
+          </div>
+        </li>
+
+        <li>
+          <strong>Спеціальні запитання</strong> приєднуємо тим самим питальним словом (<span class="kw">what</span>, <span class="kw">where</span>, <span class="kw">when</span>, <span class="kw">why</span>, <span class="kw">how</span>):
+          <div class="example-box">
+            <div class="ex-line ex-direct en">Tom asked Anna, ‘<span class="hl-change">What are you cooking</span>?’</div>
+            <div class="ex-line ex-reported en">Tom asked Anna <span class="hl-change">what she was cooking</span>.</div>
+          </div>
+          <div class="example-box">
+            <div class="ex-line ex-direct en">She asked us, ‘<span class="hl-change">Where have you been</span>?’</div>
+            <div class="ex-line ex-reported en">She asked us <span class="hl-change">where we had been</span>.</div>
+          </div>
+        </li>
+      </ul>
+
+      <a href="13.html" class="practice-btn practice-btn--section">Потренувати: непрямі запитання →</a>
+    </section>
+
+    <div class="test-gate-card">
+      <div class="nav-actions">
+        <a href="index.html" class="nav-btn nav-btn--home">← На початкову сторінку</a>
+        <button type="button" id="openTestGateBtn" class="nav-btn nav-btn--test">здати тест на оцінку</button>
+      </div>
+
+      <div id="studentGate" aria-live="polite">
+        <p class="gate-hint">введи своє ім'я та клас і натисни ENTER</p>
+        <div class="gate-fields">
+          <input
+            type="text"
+            id="studentName"
+            class="gate-input"
+            placeholder="Ім'я та прізвище"
+            autocomplete="name"
+          >
+          <input
+            type="text"
+            id="studentClass"
+            class="gate-input"
+            placeholder="Клас (наприклад, 9-А)"
+            autocomplete="off"
+          >
+        </div>
+        <button type="button" id="enterTestBtn" class="gate-submit">ENTER</button>
+        <p id="gateError" class="gate-error">Заповни і ім'я, і клас, а потім натисни ENTER.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TEST_PAGE_URL = 'test.htm';
+
+      const openGateBtn = document.getElementById('openTestGateBtn');
+      const enterTestBtn = document.getElementById('enterTestBtn');
+      const gate = document.getElementById('studentGate');
+      const nameInput = document.getElementById('studentName');
+      const classInput = document.getElementById('studentClass');
+      const errorEl = document.getElementById('gateError');
+
+      const savedName = localStorage.getItem('studentName');
+      const savedClass = localStorage.getItem('studentClass');
+      if (savedName) nameInput.value = savedName;
+      if (savedClass) classInput.value = savedClass;
+
+      openGateBtn.addEventListener('click', function () {
+        gate.classList.add('is-open');
+        if (!nameInput.value.trim()) nameInput.focus();
+        else if (!classInput.value.trim()) classInput.focus();
+        else enterTestBtn.focus();
+      });
+
+      function validateAndGo() {
+        const studentName = nameInput.value.trim();
+        const studentClass = classInput.value.trim();
+
+        if (!studentName || !studentClass) {
+          errorEl.style.display = 'block';
+          if (!studentName) nameInput.focus();
+          else classInput.focus();
+          return;
+        }
+
+        errorEl.style.display = 'none';
+        localStorage.setItem('studentName', studentName);
+        localStorage.setItem('studentClass', studentClass);
+        window.location.href = TEST_PAGE_URL;
+      }
+
+      function handleEnterKey(e) {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        validateAndGo();
+      }
+
+      nameInput.addEventListener('keydown', handleEnterKey);
+      classInput.addEventListener('keydown', handleEnterKey);
+      enterTestBtn.addEventListener('click', validateAndGo);
+    })();
+  </script>
+</body>
+</html>
+

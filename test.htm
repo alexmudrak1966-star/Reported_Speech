@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" content="notranslate">
+
+
+
+<title>
+test
+</title>
+
+<style>
+:root {
+  --strFontFace: Arial, Geneva, sans-serif;
+  --strFontSize: 16px;
+  --strTextColor: #24192e;
+  --strTitleColor: #ffffff;
+
+  --strFuncLightColor: #ffffff;
+  --strFuncShadeColor: #7d6d8c;
+  --strLinkColor: #593b78;
+  --strVLinkColor: #3f2857;
+
+  --strNavBarColor: #3b2a4a;
+  --strNavLightColor: #87719c;
+  --strNavShadeColor: #1c1224;
+  --strNavTextColor: #ffffff;
+
+  --strPageBGColor: #524163;
+  --strExBGColor: #faf8fc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--strFontFace);
+  background-color: var(--strPageBGColor);
+  color: var(--strTextColor);
+  margin: 0 auto;
+  max-width: 720px;
+  padding: 10px 10px 28px;
+  font-size: var(--strFontSize);
+}
+
+p {
+  text-align: left;
+  margin: 0;
+  font-size: 1em;
+}
+
+table, div, span, td {
+  font-size: 1em;
+  color: var(--strTextColor);
+}
+
+div.Titles {
+  padding: 0.4em 0;
+  text-align: center;
+  color: var(--strTitleColor);
+}
+
+.ExerciseTitle {
+  font-size: 1.35rem;
+  margin: 0 0 0.25em;
+  color: var(--strTitleColor);
+}
+
+.ExerciseSubtitle {
+  font-size: 1.1rem;
+  margin: 0;
+  color: var(--strTitleColor);
+}
+
+div#Timer {
+  padding: 0.25em;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--strTitleColor);
+}
+
+span#TimerText {
+  padding: 0.25em 0.5em;
+  border: 1px solid var(--strTitleColor);
+  font-weight: bold;
+  display: none;
+  color: var(--strTitleColor);
+}
+
+div.StdDiv,
+div.ExerciseContainer,
+div.ReadingContainer {
+  background-color: var(--strExBGColor);
+  text-align: center;
+  font-size: 1em;
+  color: var(--strTextColor);
+  padding: 0.75em;
+  border: 1px solid #3b2a4a;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+div.ReadingContainer,
+div.ExerciseContainer {
+  width: 100%;
+  min-width: 0;
+}
+
+div#ContainerDiv {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+div.ExerciseDiv {
+  color: var(--strTextColor);
+}
+
+/* JQuiz — список питань та поля перекладу */
+div.QuestionNavigation {
+  text-align: center;
+  margin-bottom: 0.5em;
+}
+
+.QNum {
+  margin: 0 0.75em 0.5em;
+  font-weight: bold;
+  vertical-align: middle;
+}
+
+ol.QuizQuestions {
+  text-align: left;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+li.QuizQuestion {
+  padding: 0.9em 0.25em;
+  border-bottom: 1px solid #d5cce0;
+}
+
+li.QuizQuestion:last-child {
+  border-bottom: none;
+}
+
+.QuestionText {
+  text-align: left;
+  margin: 0 0 0.6em;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+div.ShortAnswer {
+  padding: 0.4em 0 0.2em;
+}
+
+input,
+textarea {
+  font-family: var(--strFontFace);
+  font-size: 1rem;
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.55em 0.7em;
+  color: var(--strTextColor);
+  background-color: #ffffff;
+  border: 1px solid #8c7b9e;
+  border-radius: 8px;
+  margin-bottom: 0.5em;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #524163;
+  box-shadow: 0 0 0 2px rgba(82, 65, 99, 0.2);
+}
+
+select {
+  font-size: 1rem;
+  min-height: 42px;
+}
+
+ol.MCAnswers {
+  text-align: left;
+  list-style-type: upper-alpha;
+  padding: 0.5em 0.5em 0.5em 1.5em;
+  margin: 0;
+}
+
+ol.MCAnswers li {
+  margin-bottom: 0.85em;
+}
+
+ol.MSelAnswers {
+  text-align: left;
+  list-style-type: lower-alpha;
+  padding: 0.5em 0.5em 0.5em 1.5em;
+  margin: 0;
+}
+
+.Guess,
+.CorrectAnswer {
+  font-weight: bold;
+}
+
+.Answer {
+  font-size: 1.05rem;
+}
+
+.PartialAnswer {
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: #ffe082;
+}
+
+.Highlight {
+  color: #1c1224;
+  background-color: #fff3a1;
+  font-weight: bold;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+/* Кнопки керування та навігації */
+button {
+  font-family: var(--strFontFace);
+  font-size: 1rem;
+}
+
+.FuncButton,
+.NavButton {
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 8px;
+  padding: 0.6em 0.9em;
+  min-width: 3.5em;
+  min-height: 44px;
+  margin: 4px 3px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.FuncButton {
+  border-left-color: var(--strFuncLightColor);
+  border-top-color: var(--strFuncLightColor);
+  border-right-color: var(--strFuncShadeColor);
+  border-bottom-color: var(--strFuncShadeColor);
+  color: var(--strTextColor);
+  background-color: #efeaf5;
+  box-shadow: 0 2px 0 var(--strFuncShadeColor);
+}
+
+.FuncButton:active,
+.NavButton:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.FuncButton:hover {
+  color: #ffffff;
+  background-color: #524163;
+}
+
+div.NavButtonBar {
+  background-color: var(--strNavBarColor);
+  text-align: center;
+  margin: 0.4rem 0;
+  padding: 0.35em;
+  border-radius: 8px;
+}
+
+.NavButton {
+  border-left-color: var(--strNavLightColor);
+  border-top-color: var(--strNavLightColor);
+  border-right-color: var(--strNavShadeColor);
+  border-bottom-color: var(--strNavShadeColor);
+  background-color: var(--strNavBarColor);
+  color: var(--strNavTextColor);
+  box-shadow: 0 2px 0 var(--strNavShadeColor);
+}
+
+.NavButton:hover {
+  color: var(--strNavBarColor);
+  background-color: var(--strNavTextColor);
+}
+
+/* Віртуальна клавіатура, якщо ввімкнена */
+div.Keypad {
+  text-align: center;
+  display: none;
+  margin-bottom: 0.5em;
+}
+
+div.Keypad button {
+  font-family: var(--strFontFace);
+  font-size: 1.1rem;
+  background-color: #ffffff;
+  color: var(--strTextColor);
+  width: 2.2em;
+  min-height: 40px;
+  margin: 2px;
+  border: 1px solid #8c7b9e;
+  border-radius: 6px;
+}
+
+/* Вікно результату/підказки */
+div.Feedback {
+  background-color: var(--strPageBGColor);
+  left: 5%;
+  width: 90%;
+  max-width: 460px;
+  top: 22%;
+  z-index: 10;
+  border: 2px solid var(--strTitleColor);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+  color: var(--strTitleColor);
+  position: fixed;
+  display: none;
+  font-size: 1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.FeedbackText,
+.FeedbackText span.CorrectAnswer,
+.FeedbackText span.Guess,
+.FeedbackText span.Answer {
+  color: var(--strTitleColor);
+}
+
+a {
+  color: var(--strLinkColor);
+}
+
+a:visited {
+  color: var(--strVLinkColor);
+}
+
+@media (min-width: 600px) {
+  body {
+    font-size: 18px;
+    padding: 16px;
+  }
+
+  ol.QuizQuestions {
+    padding-left: 1.8em;
+  }
+
+  div.Feedback {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Заборона виділення тексту завдань */
+.QuestionText,
+#Instructions,
+.ExerciseTitle,
+.ExerciseSubtitle {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+</style>
+
+
+<script>
+var API = null; /* SCORM API */
+
+/* look up through the frameset hierarchy for the SCORM API */
+function findAPI(win)
+{
+	while ((win.API == null) && (win.parent != null) && (win.parent != win))
+	{
+		win = win.parent;
+	}
+	API = win.API;
+}
+
+/* initialize the SCORM API */
+function initAPI(win)
+{
+	/* look for the SCORM API up in the frameset */
+	findAPI(win);
+
+	/* if we still have not found the API, look at the opener and its frameset */
+	if ((API == null) && (win.opener != null))
+	{
+		findAPI(win.opener);
+	}
+}
+
+var ScormSubmitted = false; //use this to check whether LMSFinish has been called later.
+
+function ScormStartUp(){
+	initAPI(window);
+	if (API != null){
+		API.LMSInitialize(''); 
+		API.LMSSetValue('cmi.core.lesson_status', 'browsed');
+		API.LMSSetValue('cmi.core.score.min', 0);
+		API.LMSSetValue('cmi.core.score.max', 100);
+		API.LMSCommit('');
+	}
+}
+
+function CheckLMSFinish(){
+	if (API != null){
+		if (ScormSubmitted == false){
+			API.LMSCommit('');
+			API.LMSFinish('');
+			ScormSubmitted = true;
+		}
+	}
+}
+
+function SetScormIncomplete(){
+	if (ScormSubmitted == true){
+		return;
+	}
+	SetScormScore();
+	if (API != null){
+		API.LMSSetValue('cmi.core.lesson_status', 'incomplete');
+		API.LMSSetValue('cmi.core.session_time', MillisecondsToTime((new Date()).getTime() - ScormStartTime));
+		API.LMSCommit('');
+	}
+}
+
+function SetScormComplete(){
+	if (API != null){
+		API.LMSSetValue('cmi.core.session_time', MillisecondsToTime((new Date()).getTime() - ScormStartTime));
+		API.LMSSetValue('cmi.core.lesson_status', 'completed');
+		SetScormScore();
+		API.LMSCommit('');
+		API.LMSFinish('');
+		ScormSubmitted = true;
+	}
+}
+
+var ScormStartTime = (new Date()).getTime();
+
+var SuspendData = '';
+
+function SetScormTimedOut(){
+	if (API != null){
+		if (ScormSubmitted == false){
+			SetScormScore();
+			API.LMSSetValue('cmi.core.exit', 'time-out'); 
+			API.LMSCommit('');
+			CheckLMSFinish();
+		}
+	}
+}
+
+//TIME RENDERING FUNCTION
+function MillisecondsToTime(Seconds){
+	Seconds = Math.round(Seconds/1000);
+	var S = Seconds % 60;
+	Seconds -= S;
+	if (S < 10){S = '0' + S;}
+	var M = (Seconds / 60) % 60;
+	if (M < 10){M = '0' + M;}
+	var H = Math.floor(Seconds / 3600);
+	if (H < 10){H = '0' + H;}
+	return H + ':' + M + ':' + S;
+}
+
+//CODE FOR HANDLING NAV BUTTONS AND FUNCTION BUTTONS
+
+function FocusAButton(){
+	if (document.getElementById('CheckButton1') != null){
+		document.getElementById('CheckButton1').focus();
+	}
+	else{
+		if (document.getElementById('CheckButton2') != null){
+			document.getElementById('CheckButton2').focus();
+		}
+		else{
+			document.getElementsByTagName('button')[0].focus();
+		}
+	}
+}
+
+//CODE FOR HANDLING DISPLAY OF POPUP FEEDBACK BOX
+
+var topZ = 1000;
+
+function ShowMessage(Feedback){
+	var Output = Feedback + '<br /><br />';
+	document.getElementById('FeedbackContent').innerHTML = Output;
+	var FDiv = document.getElementById('FeedbackDiv');
+	topZ++;
+	FDiv.style.zIndex = topZ;
+	FDiv.style.top = TopSettingWithScrollOffset(30) + 'px';
+
+	FDiv.style.display = 'block';
+
+	ShowElements(false, 'input');
+	ShowElements(false, 'select');
+	ShowElements(false, 'object');
+	ShowElements(true, 'object', 'FeedbackContent');
+
+//Focus the OK button
+	setTimeout("document.getElementById('FeedbackOKButton').focus()", 50);
+	
+//
+}
+
+function ShowElements(Show, TagName, ContainerToReverse){
+// added third argument to allow objects in the feedback box to appear
+//IE bug -- hide all the form elements that will show through the popup
+//FF on Mac bug : doesn't redisplay objects whose visibility is set to visible
+//unless the object's display property is changed
+
+	//get container object (by Id passed in, or use document otherwise)
+	TopNode = document.getElementById(ContainerToReverse);
+	var Els;
+	if (TopNode != null) {
+		Els = TopNode.getElementsByTagName(TagName);
+	} else {
+		Els = document.getElementsByTagName(TagName);
+	}
+
+	for (var i=0; i<Els.length; i++){
+		if (TagName == "object") {
+			//manipulate object elements in all browsers
+			if (Show == true){
+				Els[i].style.visibility = 'visible';
+			}
+			else{
+				Els[i].style.visibility = 'hidden';
+			}
+		} 
+	}
+}
+
+function HideFeedback(){
+	document.getElementById('FeedbackDiv').style.display = 'none';
+	ShowElements(true, 'input');
+	ShowElements(true, 'select');
+	ShowElements(true, 'object');
+}
+
+//GENERAL UTILITY FUNCTIONS AND VARIABLES
+
+//PAGE DIMENSION FUNCTIONS
+function PageDim(){
+//Get the page width and height
+	this.W = 600;
+	this.H = 400;
+	this.W = document.getElementsByTagName('body')[0].offsetWidth;
+	this.H = document.getElementsByTagName('body')[0].offsetHeight;
+}
+
+var pg = null;
+
+function GetPageXY(El) {
+	var XY = {x: 0, y: 0};
+	while(El){
+		XY.x += El.offsetLeft;
+		XY.y += El.offsetTop;
+		El = El.offsetParent;
+	}
+	return XY;
+}
+
+function GetScrollTop(){
+	if (typeof(window.pageYOffset) == 'number'){
+		return window.pageYOffset;
+	}
+	else{
+		if ((document.body)&&(document.body.scrollTop)){
+			return document.body.scrollTop;
+		}
+		else{
+			if ((document.documentElement)&&(document.documentElement.scrollTop)){
+				return document.documentElement.scrollTop;
+			}
+			else{
+				return 0;
+			}
+		}
+	}
+}
+
+function GetViewportHeight(){
+	if (typeof window.innerHeight != 'undefined'){
+		return window.innerHeight;
+	}
+	else{
+		if (((typeof document.documentElement != 'undefined')&&(typeof document.documentElement.clientHeight !=
+     'undefined'))&&(document.documentElement.clientHeight != 0)){
+			return document.documentElement.clientHeight;
+		}
+		else{
+			return document.getElementsByTagName('body')[0].clientHeight;
+		}
+	}
+}
+
+function TopSettingWithScrollOffset(TopPercent){
+	var T = Math.floor(GetViewportHeight() * (TopPercent/100));
+	return GetScrollTop() + T; 
+}
+
+//CODE FOR AVOIDING LOSS OF DATA WHEN BACKSPACE KEY INVOKES history.back()
+var InTextBox = false;
+
+function SuppressBackspace(e){ 
+	if (InTextBox == true){return;}
+	thisKey = e.keyCode;
+
+	var Suppress = false;
+
+	if (thisKey == 8) {
+		Suppress = true;
+		e.preventDefault();
+	}
+}
+
+window.addEventListener('keypress',SuppressBackspace,false);
+
+function ReduceItems(InArray, ReduceToSize){
+	var ItemToDump=0;
+	var j=0;
+	while (InArray.length > ReduceToSize){
+		ItemToDump = Math.floor(InArray.length*Math.random());
+		InArray.splice(ItemToDump, 1);
+	}
+}
+
+function Shuffle(InArray){
+	var Num;
+	var Temp = new Array();
+	var Len = InArray.length;
+
+	var j = Len;
+
+	for (var i=0; i<Len; i++){
+		Temp[i] = InArray[i];
+	}
+
+	for (i=0; i<Len; i++){
+		Num = Math.floor(j  *  Math.random());
+		InArray[i] = Temp[Num];
+
+		for (var k=Num; k < (j-1); k++) {
+			Temp[k] = Temp[k+1];
+		}
+		j--;
+	}
+	return InArray;
+}
+
+function WriteToInstructions(Feedback) {
+	document.getElementById('InstructionsDiv').innerHTML = Feedback;
+
+}
+
+function EscapeDoubleQuotes(InString){
+	return InString.replace(/"/g, '&quot;')
+}
+
+function TrimString(InString){
+        var x = 0;
+
+        if (InString.length != 0) {
+                while ((InString.charAt(InString.length - 1) == '\u0020') || (InString.charAt(InString.length - 1) == '\u000A') || (InString.charAt(InString.length - 1) == '\u000D')){
+                        InString = InString.substring(0, InString.length - 1)
+                }
+
+                while ((InString.charAt(0) == '\u0020') || (InString.charAt(0) == '\u000A') || (InString.charAt(0) == '\u000D')){
+                        InString = InString.substring(1, InString.length)
+                }
+
+                while (InString.indexOf('  ') != -1) {
+                        x = InString.indexOf('  ')
+                        InString = InString.substring(0, x) + InString.substring(x+1, InString.length)
+                 }
+
+                return InString;
+        }
+
+        else {
+                return '';
+        }
+}
+
+function FindLongest(InArray){
+	if (InArray.length < 1){return -1;}
+
+	var Longest = 0;
+	for (var i=1; i<InArray.length; i++){
+		if (InArray[i].length > InArray[Longest].length){
+			Longest = i;
+		}
+	}
+	return Longest;
+}
+
+//SELECTION OBJECT FOR TYPING WITH KEYPAD
+var selObj = null;
+            
+SelObj = function(box){
+	this.box = box;
+	this.selStart = this.box.selectionStart;
+	this.selEnd = this.box.selectionEnd;
+	this.selText = this.box.value.substring(this.selStart, this.selEnd);
+	return this;
+}
+
+function setSelText(newText){
+	var caretPos = this.selStart + newText.length;
+	var newValue = this.box.value.substring(0, this.selStart);
+	newValue += newText;
+	newValue += this.box.value.substring(this.selEnd, this.box.value.length);
+	this.box.value = newValue;
+	this.box.setSelectionRange(caretPos, caretPos);
+	this.box.focus();
+}
+SelObj.prototype.setSelText = setSelText;
+
+function setSelSelectionRange(start, end){
+	this.box.setSelectionRange(start, end);
+}
+SelObj.prototype.setSelSelectionRange = setSelSelectionRange;
+
+//UNICODE CHARACTER FUNCTIONS
+function IsCombiningDiacritic(CharNum){
+	var Result = (((CharNum >= 0x0300)&&(CharNum <= 0x370))||((CharNum >= 0x20d0)&&(CharNum <= 0x20ff)));
+	Result = Result || (((CharNum >= 0x3099)&&(CharNum <= 0x309a))||((CharNum >= 0xfe20)&&(CharNum <= 0xfe23)));
+	return Result;
+}
+
+function IsCJK(CharNum){
+	return ((CharNum >= 0x3000)&&(CharNum < 0xd800));
+}
+
+//SETUP FUNCTIONS
+//BROWSER WILL REFILL TEXT BOXES FROM CACHE IF NOT PREVENTED
+function ClearTextBoxes(){
+	var NList = document.getElementsByTagName('input');
+	for (var i=0; i<NList.length; i++){
+		if ((NList[i].id.indexOf('Guess') > -1)||(NList[i].id.indexOf('Gap') > -1)){
+			NList[i].value = '';
+		}
+		if (NList[i].id.indexOf('Chk') > -1){
+			NList[i].checked = '';
+		}
+	}
+}
+
+//JQUIZ-SPECIFIC SCORM-RELATED JAVASCRIPT CODE
+
+function SetScormScore(){
+//Reports the current score and any other information back to the LMS
+	if (API != null){
+		API.LMSSetValue('cmi.core.score.raw', Score);
+//Now send detailed reports about each item
+		for (var i=0; i<State.length; i++){
+			if (State[i] != null){
+				var ItemLabel = 'Item_' + (i+1).toString();
+				var ThisItemScore = '';
+				var ThisItemStatus = '';
+				API.LMSSetValue('cmi.objectives.' + i + '.id', 'obj'+ItemLabel);
+				API.LMSSetValue('cmi.interactions.' + i + '.id', 'int'+ItemLabel);
+				API.LMSSetValue('cmi.objectives.' + i + '.score.min', '0');
+				API.LMSSetValue('cmi.objectives.' + i + '.score.max', '100');
+				if (State[i][2] > 0){
+					ThisItemScore = Math.floor(State[i][0] * 100) + '';
+					ThisItemStatus = 'completed';
+				}
+				else{
+					ThisItemScore = '0';
+					ThisItemStatus = 'incomplete';
+				}
+				API.LMSSetValue('cmi.objectives.' + i + '.score.raw', ThisItemScore);
+				API.LMSSetValue('cmi.objectives.' + i + '.status', ThisItemStatus);
+				API.LMSSetValue('cmi.interactions.' + i + '.weighting', I[i][0]);
+//We can only use the performance type, because we're storing multiple responses of various types.
+				API.LMSSetValue('cmi.interactions.' + i + '.type', 'performance');
+				API.LMSSetValue('cmi.interactions.' + i + '.student_response', State[i][5]);
+			}
+		}
+		
+		API.LMSCommit('');
+	}
+}
+
+//JQUIZ CORE JAVASCRIPT CODE
+
+var CurrQNum = 0;
+var CorrectIndicator = '&#x2714;';
+var IncorrectIndicator = '&#x2718;';
+var YourScoreIs = '&#x0412;&#x0456;&#x0434; 12 &#x0442;&#x0438; &#x043C;&#x0430;&#x0454;&#x0448;';
+
+//New for 6.2.2.0
+var CompletedSoFar = '&#x0412;&#x0438;&#x043A;&#x043E;&#x043D;&#x0430;&#x043D;&#x043E; &#x0437;&#x0430;&#x0432;&#x0434;&#x0430;&#x043D;&#x044C;: ';
+var ExerciseCompleted = '&#x0412;&#x0441;&#x0456; &#x0440;&#x0435;&#x0447;&#x0435;&#x043D;&#x043D;&#x044F; &#x043F;&#x0435;&#x0440;&#x0435;&#x043A;&#x043B;&#x0430;&#x0434;&#x043D;&#x043E;.';
+var ShowCompletedSoFar = true;
+
+var ContinuousScoring = false;
+var CorrectFirstTime = '&#x041F;&#x0440;&#x0430;&#x0432;&#x0438;&#x043B;&#x044C;&#x043D;&#x043E;&#x0433;&#x043E; &#x043F;&#x0435;&#x0440;&#x0435;&#x043A;&#x043B;&#x0430;&#x0434;&#x0435;&#x043D;&#x043E;: ';
+var ShowCorrectFirstTime = true;
+var ShuffleQs = true;
+var ShuffleAs = true;
+var DefaultRight = '&#x041F;&#x0440;&#x0430;&#x0432;&#x0438;&#x043B;&#x044C;&#x043D;&#x043E;!';
+var DefaultWrong = '&#x041F;&#x043E;&#x043C;&#x0438;&#x043B;&#x043A;&#x0430;! &#x0421;&#x043F;&#x0440;&#x043E;&#x0431;&#x0443;&#x0439; &#x0449;&#x0435;.';
+var QsToShow = 10;
+var Score = 0;
+var Finished = false;
+var Qs = null;
+var QArray = new Array();
+var ShowingAllQuestions = false;
+var ShowAllQuestionsCaption = 'Show all questions';
+var ShowOneByOneCaption = 'Show questions one by one';
+var State = new Array();
+var Feedback = '';
+var TimeOver = false;
+var strInstructions = '';
+var Locked = false;
+
+//The following variable can be used to add a message explaining that
+//the question is finished, so no further marking will take place.
+var strQuestionFinished = '';
+
+function CompleteEmptyFeedback(){
+	var QNum, ANum;
+	for (QNum=0; QNum<I.length; QNum++){
+//Only do this if not multi-select
+		if (I[QNum][2] != '3'){
+  		for (ANum = 0; ANum<I[QNum][3].length; ANum++){
+  			if (I[QNum][3][ANum][1].length < 1){
+  				if (I[QNum][3][ANum][2] > 0){
+  					I[QNum][3][ANum][1] = DefaultRight;
+  				}
+  				else{
+  					I[QNum][3][ANum][1] = DefaultWrong;
+  				}
+  			}
+  		}
+		}
+	}
+}
+
+function SetUpQuestions(){
+	var AList = new Array(); 
+	var QList = new Array();
+	var i, j;
+	Qs = document.getElementById('Questions');
+	while (Qs.getElementsByTagName('li').length > 0){
+		QList.push(Qs.removeChild(Qs.getElementsByTagName('li')[0]));
+	}
+	var DumpItem = 0;
+	if (QsToShow > QList.length){
+		QsToShow = QList.length;
+	}
+	while (QsToShow < QList.length){
+		DumpItem = Math.floor(QList.length*Math.random());
+		for (j=DumpItem; j<(QList.length-1); j++){
+			QList[j] = QList[j+1];
+		}
+		QList.length = QList.length-1;
+	}
+	if (ShuffleQs == true){
+		QList = Shuffle(QList);
+	}
+	if (ShuffleAs == true){
+		var As;
+		for (var i=0; i<QList.length; i++){
+			As = QList[i].getElementsByTagName('ol')[0];
+			if (As != null){
+  			AList.length = 0;
+				while (As.getElementsByTagName('li').length > 0){
+					AList.push(As.removeChild(As.getElementsByTagName('li')[0]));
+				}
+				AList = Shuffle(AList);
+				for (j=0; j<AList.length; j++){
+					As.appendChild(AList[j]);
+				}
+			}
+		}
+	}
+	
+	for (i=0; i<QList.length; i++){
+		Qs.appendChild(QList[i]);
+		QArray[QArray.length] = QList[i];
+	}
+
+//Show the first item
+	QArray[0].style.display = '';
+	
+//Now hide all except the first item
+	for (i=1; i<QArray.length; i++){
+		QArray[i].style.display = 'none';
+	}		
+	SetQNumReadout();
+	
+	SetFocusToTextbox();
+}
+
+function SetFocusToTextbox(){
+//if there's a textbox, set the focus in it
+	if (QArray[CurrQNum].getElementsByTagName('input')[0] != null){
+		QArray[CurrQNum].getElementsByTagName('input')[0].focus();
+//and show a keypad if there is one
+		if (document.getElementById('CharacterKeypad') != null){
+			document.getElementById('CharacterKeypad').style.display = 'block';
+		}
+	}
+	else{
+  	if (QArray[CurrQNum].getElementsByTagName('textarea')[0] != null){
+  		QArray[CurrQNum].getElementsByTagName('textarea')[0].focus();	
+//and show a keypad if there is one
+			if (document.getElementById('CharacterKeypad') != null){
+				document.getElementById('CharacterKeypad').style.display = 'block';
+			}
+		}
+//This added for 6.0.4.11: hide accented character buttons if no textbox
+		else{
+			if (document.getElementById('CharacterKeypad') != null){
+				document.getElementById('CharacterKeypad').style.display = 'none';
+			}
+		}
+	}
+}
+
+function ChangeQ(ChangeBy){
+//The following line prevents moving to another question until the current
+//question is answered correctly. Uncomment it to enable this behaviour. 
+//	if (State[CurrQNum][0] == -1){return;}
+	if (((CurrQNum + ChangeBy) < 0)||((CurrQNum + ChangeBy) >= QArray.length)){return;}
+	QArray[CurrQNum].style.display = 'none';
+	CurrQNum += ChangeBy;
+	QArray[CurrQNum].style.display = '';
+//Undocumented function added 10/12/2004
+	ShowSpecialReadingForQuestion();
+	SetQNumReadout();
+	SetFocusToTextbox();
+}
+
+var HiddenReadingShown = false;
+function ShowSpecialReadingForQuestion(){
+//Undocumented function for showing specific reading text elements which change with each question
+//Added on 10/12/2004
+	if (document.getElementById('ReadingDiv') != null){
+		if (HiddenReadingShown == true){
+			document.getElementById('ReadingDiv').innerHTML = '';
+		}
+		if (QArray[CurrQNum] != null){
+//Fix for 6.0.4.25
+			var Children = QArray[CurrQNum].getElementsByTagName('div');
+			for (var i=0; i<Children.length; i++){
+			if (Children[i].className=="HiddenReading"){
+					document.getElementById('ReadingDiv').innerHTML = Children[i].innerHTML;
+					HiddenReadingShown = true;
+//Hide the ShowAllQuestions button to avoid confusion
+					if (document.getElementById('ShowMethodButton') != null){
+						document.getElementById('ShowMethodButton').style.display = 'none';
+					}
+				}
+			}	
+		}
+	}
+}
+
+function SetQNumReadout(){
+	document.getElementById('QNumReadout').innerHTML = (CurrQNum+1) + ' / ' + QArray.length;
+	if ((CurrQNum+1) >= QArray.length){
+		if (document.getElementById('NextQButton') != null){
+			document.getElementById('NextQButton').style.visibility = 'hidden';
+		}
+	}
+	else{
+		if (document.getElementById('NextQButton') != null){
+			document.getElementById('NextQButton').style.visibility = 'visible';
+		}
+	}
+	if (CurrQNum <= 0){
+		if (document.getElementById('PrevQButton') != null){
+			document.getElementById('PrevQButton').style.visibility = 'hidden';
+		}
+	}
+	else{
+		if (document.getElementById('PrevQButton') != null){
+			document.getElementById('PrevQButton').style.visibility = 'visible';
+		}
+	}
+}
+
+var I = new Array();
+
+// 0. Rob said, ‘I am not sure.’
+I[0] = new Array(); I[0][0] = 100; I[0][1] = ''; I[0][2] = '1'; I[0][3] = new Array();
+I[0][3][0] = new Array("Rob said that he wasn't sure.", '', 1, 100, 1);
+I[0][3][1] = new Array("Rob said he wasn't sure.", '', 1, 100, 1);
+I[0][3][2] = new Array("Rob said that he was not sure.", '', 1, 100, 1);
+I[0][3][3] = new Array("Rob said he was not sure.", '', 1, 100, 1);
+
+// 1. Anita said, ‘It won’t be easy!’
+I[1] = new Array(); I[1][0] = 100; I[1][1] = ''; I[1][2] = '1'; I[1][3] = new Array();
+I[1][3][0] = new Array("Anita said that it wouldn't be easy.", '', 1, 100, 1);
+I[1][3][1] = new Array("Anita said it wouldn't be easy.", '', 1, 100, 1);
+I[1][3][2] = new Array("Anita said that it would not be easy.", '', 1, 100, 1);
+I[1][3][3] = new Array("Anita said it would not be easy.", '', 1, 100, 1);
+
+// 2. Emma told Tony, ‘I won’t call you.’
+I[2] = new Array(); I[2][0] = 100; I[2][1] = ''; I[2][2] = '1'; I[2][3] = new Array();
+I[2][3][0] = new Array("Emma told Tony that she wouldn't call him.", '', 1, 100, 1);
+I[2][3][1] = new Array("Emma told Tony she wouldn't call him.", '', 1, 100, 1);
+I[2][3][2] = new Array("Emma told Tony that she would not call him.", '', 1, 100, 1);
+I[2][3][3] = new Array("Emma told Tony she would not call him.", '', 1, 100, 1);
+
+// 3. Mark said to us, ‘We can help you.’
+I[3] = new Array(); I[3][0] = 100; I[3][1] = ''; I[3][2] = '1'; I[3][3] = new Array();
+I[3][3][0] = new Array("Mark said to us that they could help us.", '', 1, 100, 1);
+I[3][3][1] = new Array("Mark said to us they could help us.", '', 1, 100, 1);
+
+// 4. ‘I won’t invite my cousins,’ Kate said.
+I[4] = new Array(); I[4][0] = 100; I[4][1] = ''; I[4][2] = '1'; I[4][3] = new Array();
+I[4][3][0] = new Array("Kate said that she wouldn't invite her cousins.", '', 1, 100, 1);
+I[4][3][1] = new Array("Kate said she wouldn't invite her cousins.", '', 1, 100, 1);
+I[4][3][2] = new Array("Kate said that she would not invite her cousins.", '', 1, 100, 1);
+I[4][3][3] = new Array("Kate said she would not invite her cousins.", '', 1, 100, 1);
+
+// 5. Nick said, ‘I don’t want popcorn.’
+I[5] = new Array(); I[5][0] = 100; I[5][1] = ''; I[5][2] = '1'; I[5][3] = new Array();
+I[5][3][0] = new Array("Nick said that he didn't want popcorn.", '', 1, 100, 1);
+I[5][3][1] = new Array("Nick said he didn't want popcorn.", '', 1, 100, 1);
+I[5][3][2] = new Array("Nick said that he did not want popcorn.", '', 1, 100, 1);
+I[5][3][3] = new Array("Nick said he did not want popcorn.", '', 1, 100, 1);
+
+// 6. Sarah said, ‘I am not watching TV.’
+I[6] = new Array(); I[6][0] = 100; I[6][1] = ''; I[6][2] = '1'; I[6][3] = new Array();
+I[6][3][0] = new Array("Sarah said that she wasn't watching TV.", '', 1, 100, 1);
+I[6][3][1] = new Array("Sarah said she wasn't watching TV.", '', 1, 100, 1);
+I[6][3][2] = new Array("Sarah said that she was not watching TV.", '', 1, 100, 1);
+I[6][3][3] = new Array("Sarah said she was not watching TV.", '', 1, 100, 1);
+
+// 7. They said to me, ‘We didn’t see the show.’
+I[7] = new Array(); I[7][0] = 100; I[7][1] = ''; I[7][2] = '1'; I[7][3] = new Array();
+I[7][3][0] = new Array("They said to me that they hadn't seen the show.", '', 1, 100, 1);
+I[7][3][1] = new Array("They said to me they hadn't seen the show.", '', 1, 100, 1);
+I[7][3][2] = new Array("They said to me that they had not seen the show.", '', 1, 100, 1);
+I[7][3][3] = new Array("They said to me they had not seen the show.", '', 1, 100, 1);
+
+// 8. Leo said, ‘I haven’t changed my password.’
+I[8] = new Array(); I[8][0] = 100; I[8][1] = ''; I[8][2] = '1'; I[8][3] = new Array();
+I[8][3][0] = new Array("Leo said that he hadn't changed his password.", '', 1, 100, 1);
+I[8][3][1] = new Array("Leo said he hadn't changed his password.", '', 1, 100, 1);
+I[8][3][2] = new Array("Leo said that he had not changed his password.", '', 1, 100, 1);
+I[8][3][3] = new Array("Leo said he had not changed his password.", '', 1, 100, 1);
+
+// 9. She said, ‘We won’t leave early.’
+I[9] = new Array(); I[9][0] = 100; I[9][1] = ''; I[9][2] = '1'; I[9][3] = new Array();
+I[9][3][0] = new Array("She said that they wouldn't leave early.", '', 1, 100, 1);
+I[9][3][1] = new Array("She said they wouldn't leave early.", '', 1, 100, 1);
+I[9][3][2] = new Array("She said that they would not leave early.", '', 1, 100, 1);
+I[9][3][3] = new Array("She said they would not leave early.", '', 1, 100, 1);
+
+// 10. Ed told me, ‘I can’t fix your bike.’
+I[10] = new Array(); I[10][0] = 100; I[10][1] = ''; I[10][2] = '1'; I[10][3] = new Array();
+I[10][3][0] = new Array("Ed told me that he couldn't fix my bike.", '', 1, 100, 1);
+I[10][3][1] = new Array("Ed told me he couldn't fix my bike.", '', 1, 100, 1);
+I[10][3][2] = new Array("Ed told me that he could not fix my bike.", '', 1, 100, 1);
+I[10][3][3] = new Array("Ed told me he could not fix my bike.", '', 1, 100, 1);
+
+// 11. Tom said to Helen, ‘I may not be late.’
+I[11] = new Array(); I[11][0] = 100; I[11][1] = ''; I[11][2] = '1'; I[11][3] = new Array();
+I[11][3][0] = new Array("Tom said to Helen that he might not be late.", '', 1, 100, 1);
+I[11][3][1] = new Array("Tom said to Helen he might not be late.", '', 1, 100, 1);
+
+// 12. ‘I must go now,’ Mia said.
+I[12] = new Array(); I[12][0] = 100; I[12][1] = ''; I[12][2] = '1'; I[12][3] = new Array();
+I[12][3][0] = new Array("Mia said that she had to go then.", '', 1, 100, 1);
+I[12][3][1] = new Array("Mia said she had to go then.", '', 1, 100, 1);
+I[12][3][2] = new Array("Mia said that she had to go.", '', 1, 100, 1);
+I[12][3][3] = new Array("Mia said she had to go.", '', 1, 100, 1);
+
+// 13. My sister says, ‘I don’t love talk shows.’
+I[13] = new Array(); I[13][0] = 100; I[13][1] = ''; I[13][2] = '1'; I[13][3] = new Array();
+I[13][3][0] = new Array("My sister says that she doesn't love talk shows.", '', 1, 100, 1);
+I[13][3][1] = new Array("My sister says she doesn't love talk shows.", '', 1, 100, 1);
+I[13][3][2] = new Array("My sister says that she does not love talk shows.", '', 1, 100, 1);
+I[13][3][3] = new Array("My sister says she does not love talk shows.", '', 1, 100, 1);
+
+// 14. Lily will say, ‘I can do it.’
+I[14] = new Array(); I[14][0] = 100; I[14][1] = ''; I[14][2] = '1'; I[14][3] = new Array();
+I[14][3][0] = new Array("Lily will say that she can do it.", '', 1, 100, 1);
+I[14][3][1] = new Array("Lily will say she can do it.", '', 1, 100, 1);
+
+// 15. Lee has told us, ‘I don’t like your idea.’
+I[15] = new Array(); I[15][0] = 100; I[15][1] = ''; I[15][2] = '1'; I[15][3] = new Array();
+I[15][3][0] = new Array("Lee has told us that he doesn't like our idea.", '', 1, 100, 1);
+I[15][3][1] = new Array("Lee has told us he doesn't like our idea.", '', 1, 100, 1);
+I[15][3][2] = new Array("Lee has told us that he does not like our idea.", '', 1, 100, 1);
+I[15][3][3] = new Array("Lee has told us he does not like our idea.", '', 1, 100, 1);
+
+// 16. Ben said, ‘They hadn’t left by 2 pm.’
+I[16] = new Array(); I[16][0] = 100; I[16][1] = ''; I[16][2] = '1'; I[16][3] = new Array();
+I[16][3][0] = new Array("Ben said that they hadn't left by 2 pm.", '', 1, 100, 1);
+I[16][3][1] = new Array("Ben said they hadn't left by 2 pm.", '', 1, 100, 1);
+I[16][3][2] = new Array("Ben said that they had not left by 2 pm.", '', 1, 100, 1);
+I[16][3][3] = new Array("Ben said they had not left by 2 pm.", '', 1, 100, 1);
+
+// 17. ‘You shouldn’t be late,’ Ann said to Ben.
+I[17] = new Array(); I[17][0] = 100; I[17][1] = ''; I[17][2] = '1'; I[17][3] = new Array();
+I[17][3][0] = new Array("Ann said to Ben that he shouldn't be late.", '', 1, 100, 1);
+I[17][3][1] = new Array("Ann said to Ben he shouldn't be late.", '', 1, 100, 1);
+I[17][3][2] = new Array("Ann said to Ben that he should not be late.", '', 1, 100, 1);
+I[17][3][3] = new Array("Ann said to Ben he should not be late.", '', 1, 100, 1);
+
+// 18. ‘We used to listen to the radio,’ my parents said.
+I[18] = new Array(); I[18][0] = 100; I[18][1] = ''; I[18][2] = '1'; I[18][3] = new Array();
+I[18][3][0] = new Array("My parents said that they used to listen to the radio.", '', 1, 100, 1);
+I[18][3][1] = new Array("My parents said they used to listen to the radio.", '', 1, 100, 1);
+
+// 19. Pam told Chris, ‘I wouldn’t buy that phone.’
+I[19] = new Array(); I[19][0] = 100; I[19][1] = ''; I[19][2] = '1'; I[19][3] = new Array();
+I[19][3][0] = new Array("Pam told Chris that she wouldn't buy that phone.", '', 1, 100, 1);
+I[19][3][1] = new Array("Pam told Chris she wouldn't buy that phone.", '', 1, 100, 1);
+I[19][3][2] = new Array("Pam told Chris that she would not buy that phone.", '', 1, 100, 1);
+I[19][3][3] = new Array("Pam told Chris she would not buy that phone.", '', 1, 100, 1);
+
+// 20. Richard told me, ‘I know the answer.’
+I[20] = new Array(); I[20][0] = 100; I[20][1] = ''; I[20][2] = '1'; I[20][3] = new Array();
+I[20][3][0] = new Array("Richard told me that he knew the answer.", '', 1, 100, 1);
+I[20][3][1] = new Array("Richard told me he knew the answer.", '', 1, 100, 1);
+
+// 21. We told Jay, ‘We haven’t watched the quiz show.’ / ‘We didn’t watch the quiz show.’
+I[21] = new Array(); I[21][0] = 100; I[21][1] = ''; I[21][2] = '1'; I[21][3] = new Array();
+I[21][3][0] = new Array("We told Jay that we hadn't watched the quiz show.", '', 1, 100, 1);
+I[21][3][1] = new Array("We told Jay we hadn't watched the quiz show.", '', 1, 100, 1);
+I[21][3][2] = new Array("We told Jay that we had not watched the quiz show.", '', 1, 100, 1);
+I[21][3][3] = new Array("We told Jay we had not watched the quiz show.", '', 1, 100, 1);
+
+// 22. I told the guys, ‘We can go to the local cinema.’
+I[22] = new Array(); I[22][0] = 100; I[22][1] = ''; I[22][2] = '1'; I[22][3] = new Array();
+I[22][3][0] = new Array("I told the guys that we could go to the local cinema.", '', 1, 100, 1);
+I[22][3][1] = new Array("I told the guys we could go to the local cinema.", '', 1, 100, 1);
+
+// 23. Everybody said, ‘The team may lose the game.’
+I[23] = new Array(); I[23][0] = 100; I[23][1] = ''; I[23][2] = '1'; I[23][3] = new Array();
+I[23][3][0] = new Array("Everybody said that the team might lose the game.", '', 1, 100, 1);
+I[23][3][1] = new Array("Everybody said the team might lose the game.", '', 1, 100, 1);
+
+// 24. Dad told Timmy, ‘You must do it yourself.’
+I[24] = new Array(); I[24][0] = 100; I[24][1] = ''; I[24][2] = '1'; I[24][3] = new Array();
+I[24][3][0] = new Array("Dad told Timmy that he had to do it himself.", '', 1, 100, 1);
+I[24][3][1] = new Array("Dad told Timmy he had to do it himself.", '', 1, 100, 1);
+I[24][3][2] = new Array("Dad told Timmy that he must do it himself.", '', 1, 100, 1);
+I[24][3][3] = new Array("Dad told Timmy he must do it himself.", '', 1, 100, 1);
+
+// 25. Teresa told Jack, ‘You shouldn’t be late.’
+I[25] = new Array(); I[25][0] = 100; I[25][1] = ''; I[25][2] = '1'; I[25][3] = new Array();
+I[25][3][0] = new Array("Teresa told Jack that he shouldn't be late.", '', 1, 100, 1);
+I[25][3][1] = new Array("Teresa told Jack he shouldn't be late.", '', 1, 100, 1);
+I[25][3][2] = new Array("Teresa told Jack that he should not be late.", '', 1, 100, 1);
+I[25][3][3] = new Array("Teresa told Jack he should not be late.", '', 1, 100, 1);
+
+// 26. Eddy said, ‘I used to watch soap operas.’
+I[26] = new Array(); I[26][0] = 100; I[26][1] = ''; I[26][2] = '1'; I[26][3] = new Array();
+I[26][3][0] = new Array("Eddy said that he used to watch soap operas.", '', 1, 100, 1);
+I[26][3][1] = new Array("Eddy said he used to watch soap operas.", '', 1, 100, 1);
+
+// 27. The kids said, ‘We will come back.’
+I[27] = new Array(); I[27][0] = 100; I[27][1] = ''; I[27][2] = '1'; I[27][3] = new Array();
+I[27][3][0] = new Array("The kids said that they would come back.", '', 1, 100, 1);
+I[27][3][1] = new Array("The kids said they would come back.", '', 1, 100, 1);
+
+// 28. Adam told Vicky, ‘You are so nice to me.’
+I[28] = new Array(); I[28][0] = 100; I[28][1] = ''; I[28][2] = '1'; I[28][3] = new Array();
+I[28][3][0] = new Array("Adam told Vicky that she was so nice to him.", '', 1, 100, 1);
+I[28][3][1] = new Array("Adam told Vicky she was so nice to him.", '', 1, 100, 1);
+
+// 29. Tom and Jilly said, ‘We can’t fix the TV set.’
+I[29] = new Array(); I[29][0] = 100; I[29][1] = ''; I[29][2] = '1'; I[29][3] = new Array();
+I[29][3][0] = new Array("Tom and Jilly said that they couldn't fix the TV set.", '', 1, 100, 1);
+I[29][3][1] = new Array("Tom and Jilly said they couldn't fix the TV set.", '', 1, 100, 1);
+I[29][3][2] = new Array("Tom and Jilly said that they could not fix the TV set.", '', 1, 100, 1);
+I[29][3][3] = new Array("Tom and Jilly said they could not fix the TV set.", '', 1, 100, 1);
+
+// 30. Mom asked me, ‘Are you listening to music?’
+I[30] = new Array(); I[30][0] = 100; I[30][1] = ''; I[30][2] = '1'; I[30][3] = new Array();
+I[30][3][0] = new Array("Mom asked me if I was listening to music.", '', 1, 100, 1);
+I[30][3][1] = new Array("Mom asked me whether I was listening to music.", '', 1, 100, 1);
+
+// 31. He asked Ann, ‘Do you like strong coffee?’
+I[31] = new Array(); I[31][0] = 100; I[31][1] = ''; I[31][2] = '1'; I[31][3] = new Array();
+I[31][3][0] = new Array("He asked Ann if she liked strong coffee.", '', 1, 100, 1);
+I[31][3][1] = new Array("He asked Ann whether she liked strong coffee.", '', 1, 100, 1);
+
+// 32. Tom asked Anna, ‘What are you cooking?’
+I[32] = new Array(); I[32][0] = 100; I[32][1] = ''; I[32][2] = '1'; I[32][3] = new Array();
+I[32][3][0] = new Array("Tom asked Anna what she was cooking.", '', 1, 100, 1);
+
+// 33. I asked Sam, ‘Why aren’t you helping your sister?’
+I[33] = new Array(); I[33][0] = 100; I[33][1] = ''; I[33][2] = '1'; I[33][3] = new Array();
+I[33][3][0] = new Array("I asked Sam why he wasn't helping his sister.", '', 1, 100, 1);
+I[33][3][1] = new Array("I asked Sam why he was not helping his sister.", '', 1, 100, 1);
+
+// 34. Dad asked Tim, ‘Have you finished your project?’
+I[34] = new Array(); I[34][0] = 100; I[34][1] = ''; I[34][2] = '1'; I[34][3] = new Array();
+I[34][3][0] = new Array("Dad asked Tim if he had finished his project.", '', 1, 100, 1);
+I[34][3][1] = new Array("Dad asked Tim whether he had finished his project.", '', 1, 100, 1);
+
+// 35. She asked us, ‘Where have you put the keys?’
+I[35] = new Array(); I[35][0] = 100; I[35][1] = ''; I[35][2] = '1'; I[35][3] = new Array();
+I[35][3][0] = new Array("She asked us where we had put the keys.", '', 1, 100, 1);
+
+// 36. We told Dad, ‘We are cleaning the kitchen.’
+I[36] = new Array(); I[36][0] = 100; I[36][1] = ''; I[36][2] = '1'; I[36][3] = new Array();
+I[36][3][0] = new Array("We told Dad that we were cleaning the kitchen.", '', 1, 100, 1);
+I[36][3][1] = new Array("We told Dad we were cleaning the kitchen.", '', 1, 100, 1);
+
+// 37. The teacher asked us, ‘Are you writing the test?’
+I[37] = new Array(); I[37][0] = 100; I[37][1] = ''; I[37][2] = '1'; I[37][3] = new Array();
+I[37][3][0] = new Array("The teacher asked us if we were writing the test.", '', 1, 100, 1);
+I[37][3][1] = new Array("The teacher asked us whether we were writing the test.", '', 1, 100, 1);
+
+// 38. Ben told his mom, ‘I don’t eat fast food.’
+I[38] = new Array(); I[38][0] = 100; I[38][1] = ''; I[38][2] = '1'; I[38][3] = new Array();
+I[38][3][0] = new Array("Ben told his mom that he didn't eat fast food.", '', 1, 100, 1);
+I[38][3][1] = new Array("Ben told his mom he didn't eat fast food.", '', 1, 100, 1);
+I[38][3][2] = new Array("Ben told his mom that he did not eat fast food.", '', 1, 100, 1);
+I[38][3][3] = new Array("Ben told his mom he did not eat fast food.", '', 1, 100, 1);
+
+// 39. Richard said to me, ‘I know the answer.’
+I[39] = new Array(); I[39][0] = 100; I[39][1] = ''; I[39][2] = '1'; I[39][3] = new Array();
+I[39][3][0] = new Array("Richard said to me that he knew the answer.", '', 1, 100, 1);
+I[39][3][1] = new Array("Richard said to me he knew the answer.", '', 1, 100, 1);
+
+// 40. ‘You are so nice to me!’ Adam told Vicky.
+I[40] = new Array(); I[40][0] = 100; I[40][1] = ''; I[40][2] = '1'; I[40][3] = new Array();
+I[40][3][0] = new Array("Adam told Vicky that she was so nice to him.", '', 1, 100, 1);
+I[40][3][1] = new Array("Adam told Vicky she was so nice to him.", '', 1, 100, 1);
+
+// 41. The boys said, ‘We aren’t playing football.’
+I[41] = new Array(); I[41][0] = 100; I[41][1] = ''; I[41][2] = '1'; I[41][3] = new Array();
+I[41][3][0] = new Array("The boys said that they weren't playing football.", '', 1, 100, 1);
+I[41][3][1] = new Array("The boys said they weren't playing football.", '', 1, 100, 1);
+I[41][3][2] = new Array("The boys said that they were not playing football.", '', 1, 100, 1);
+I[41][3][3] = new Array("The boys said they were not playing football.", '', 1, 100, 1);
+
+// 42. Kate told me, ‘I am reading your book.’
+I[42] = new Array(); I[42][0] = 100; I[42][1] = ''; I[42][2] = '1'; I[42][3] = new Array();
+I[42][3][0] = new Array("Kate told me that she was reading my book.", '', 1, 100, 1);
+I[42][3][1] = new Array("Kate told me she was reading my book.", '', 1, 100, 1);
+
+// 43. My brother said to us, ‘I am not doing my homework.’
+I[43] = new Array(); I[43][0] = 100; I[43][1] = ''; I[43][2] = '1'; I[43][3] = new Array();
+I[43][3][0] = new Array("My brother said to us that he wasn't doing his homework.", '', 1, 100, 1);
+I[43][3][1] = new Array("My brother said to us he wasn't doing his homework.", '', 1, 100, 1);
+I[43][3][2] = new Array("My brother said to us that he was not doing his homework.", '', 1, 100, 1);
+I[43][3][3] = new Array("My brother said to us he was not doing his homework.", '', 1, 100, 1);
+
+// 44. The teacher asked me, ‘Where do you live?’
+I[44] = new Array(); I[44][0] = 100; I[44][1] = ''; I[44][2] = '1'; I[44][3] = new Array();
+I[44][3][0] = new Array("The teacher asked me where I lived.", '', 1, 100, 1);
+
+// 45. My friends said, ‘We haven’t bought the tickets yet.’
+I[45] = new Array(); I[45][0] = 100; I[45][1] = ''; I[45][2] = '1'; I[45][3] = new Array();
+I[45][3][0] = new Array("My friends said that they hadn't bought the tickets yet.", '', 1, 100, 1);
+I[45][3][1] = new Array("My friends said they hadn't bought the tickets yet.", '', 1, 100, 1);
+I[45][3][2] = new Array("My friends said that they had not bought the tickets yet.", '', 1, 100, 1);
+I[45][3][3] = new Array("My friends said they had not bought the tickets yet.", '', 1, 100, 1);
+
+// 46. My friend said, ‘I haven’t bought the ticket yet.’
+I[46] = new Array(); I[46][0] = 100; I[46][1] = ''; I[46][2] = '1'; I[46][3] = new Array();
+I[46][3][0] = new Array("My friend said that he hadn't bought the ticket yet.", '', 1, 100, 1);
+I[46][3][1] = new Array("My friend said he hadn't bought the ticket yet.", '', 1, 100, 1);
+I[46][3][2] = new Array("My friend said that he had not bought the ticket yet.", '', 1, 100, 1);
+I[46][3][3] = new Array("My friend said he had not bought the ticket yet.", '', 1, 100, 1);
+I[46][3][4] = new Array("My friend said that she hadn't bought the ticket yet.", '', 1, 100, 1);
+I[46][3][5] = new Array("My friend said she hadn't bought the ticket yet.", '', 1, 100, 1);
+I[46][3][6] = new Array("My friend said that she had not bought the ticket yet.", '', 1, 100, 1);
+I[46][3][7] = new Array("My friend said she had not bought the ticket yet.", '', 1, 100, 1);
+
+function StartUp(){
+
+//If there's only one question, no need for question navigation controls
+	if (QsToShow < 2){
+		document.getElementById('QNav').style.display = 'none';
+	}
+	
+//Stash the instructions so they can be redisplayed
+	strInstructions = document.getElementById('InstructionsDiv').innerHTML;
+	
+	ScormStartUp();
+	CompleteEmptyFeedback();
+	SetUpQuestions();
+	ClearTextBoxes();
+	CreateStatusArray();
+		setTimeout('StartTimer()', 50);
+//Check search string for q parameter
+	if (document.location.search.length > 0){
+		if (ShuffleQs == false){
+			var JumpTo = parseInt(document.location.search.substring(1,document.location.search.length))-1;
+			if (JumpTo <= QsToShow){
+				ChangeQ(JumpTo);
+			}
+		}
+	}
+//Undocumented function added 10/12/2004
+	ShowSpecialReadingForQuestion();
+}
+function ShowHideQuestions(){
+	document.getElementById('ShowMethodButton').style.display = 'none';
+	if (ShowingAllQuestions == false){
+		for (var i=0; i<QArray.length; i++){
+				QArray[i].style.display = '';
+			}
+		document.getElementById('Questions').style.listStyleType = 'decimal';
+		document.getElementById('OneByOneReadout').style.display = 'none';
+		document.getElementById('ShowMethodButton').innerHTML = ShowOneByOneCaption;
+		ShowingAllQuestions = true;
+	}
+	else{
+		for (var i=0; i<QArray.length; i++){
+				if (i != CurrQNum){
+					QArray[i].style.display = 'none';
+				}
+			}
+		document.getElementById('Questions').style.listStyleType = 'none';
+		document.getElementById('OneByOneReadout').style.display = '';
+		document.getElementById('ShowMethodButton').innerHTML = ShowAllQuestionsCaption;
+		ShowingAllQuestions = false;	
+	}
+	document.getElementById('ShowMethodButton').style.display = 'inline';
+}
+function CreateStatusArray(){
+	var QNum, ANum;
+//For each item in the item array
+	for (QNum=0; QNum<I.length; QNum++){
+//Check if the question still exists (hasn't been nuked by showing a random selection)
+		if (document.getElementById('Q_' + QNum) != null){
+			State[QNum] = new Array();
+			State[QNum][0] = -1; //Score for this q; -1 shows question not done yet
+			State[QNum][1] = new Array(); //answers
+			for (ANum = 0; ANum<I[QNum][3].length; ANum++){
+				State[QNum][1][ANum] = 0; //answer not chosen yet; when chosen, will store its position in the series of choices
+			}
+			State[QNum][2] = 0; //tries at this q so far
+			State[QNum][3] = 0; //incrementing percent-correct values of selected answers
+			State[QNum][4] = 0; //penalties incurred for hints
+			State[QNum][5] = ''; //Sequence of answers chosen by number
+		}
+		else{
+			State[QNum] = null;
+		}
+	}
+}
+function CalculateOverallScore(){
+	var TotalWeighting = 0;
+	var TotalScore = 0;
+		for (var QNum=0; QNum<State.length; QNum++){
+		if (State[QNum] != null){
+			if (State[QNum][0] > -1){
+				TotalWeighting += I[QNum][0];
+				TotalScore += (I[QNum][0] * State[QNum][0]);
+			}
+		}
+	}
+	if (TotalWeighting > 0){
+		Score = Math.floor((TotalScore/TotalWeighting)*100);
+	}
+	else{
+//if TotalWeighting is 0, no questions so far have any value, so 
+//no penalty should be shown.
+		Score = 100; 
+	}
+}
+//New for 6.2.2.0
+function CheckQuestionsCompleted(){
+	if (ShowCompletedSoFar == false){return '';}
+	var QsCompleted = 0;
+	for (var QNum=0; QNum<State.length; QNum++){
+		if (State[QNum] != null){
+			if (State[QNum][0] >= 0){
+				QsCompleted++;
+			}
+		}
+	}
+//Fixes for 6.2.2.2
+	if (QsCompleted >= QArray.length){
+		return ExerciseCompleted;
+	}
+	else{
+		return CompletedSoFar + ' ' + QsCompleted + '/' + QArray.length + '.';
+	}
+}
+function CheckFinished(){
+	var FB = '';
+	var AllDone = true;
+	for (var QNum=0; QNum<State.length; QNum++){
+		if (State[QNum] != null){
+			if (State[QNum][0] < 0){
+				AllDone = false;
+			}
+		}
+	}
+	if (AllDone == true){
+	//Report final score and submit if necessary
+		CalculateOverallScore();
+		FB = YourScoreIs + ' ' + Score + '%.';
+		if (ShowCorrectFirstTime == true){
+			var CFT = 0;
+			for (QNum=0; QNum<State.length; QNum++){
+				if (State[QNum] != null){
+					if (State[QNum][0] >= 1){
+						CFT++;
+					}
+				}
+			}
+			FB += '<br />' + CorrectFirstTime + ' ' + CFT + '/' + QsToShow;
+		}
+		
+//New for 6.2.2.0
+		FB += '<br />' + ExerciseCompleted;
+				WriteToInstructions(FB);
+				Finished == true;
+		window.clearInterval(Interval);
+		if (TimeOver == true){
+			SetScormTimedOut();
+		}
+		else{
+			SetScormComplete();
+		}
+		TimeOver = true;
+		Locked = true;
+				Finished = true;
+		Detail = '<?xml version="1.0"?><hpnetresult><fields>';
+		for (QNum=0; QNum<State.length; QNum++){
+			if (State[QNum] != null){
+				if (State[QNum][5].length > 0){
+					Detail += '<field><fieldname>Question #' + (QNum+1) + '</fieldname><fieldtype>question-tracking</fieldtype><fieldlabel>Q ' + (QNum+1) + '</fieldlabel><fieldlabelid>QuestionTrackingField</fieldlabelid><fielddata>' + State[QNum][5] + '</fielddata></field>';
+				}
+			}
+		}
+		Detail += '</fields></hpnetresult>';
+	}
+	else{
+		SetScormIncomplete();
+	}
+}
+function TimesUp(){
+	document.getElementById('Timer').innerHTML = '&#x0423;&#x0440;&#x043E;&#x043A; &#x0437;&#x0430;&#x043A;&#x0456;&#x043D;&#x0447;&#x0435;&#x043D;&#x043E;:)!';
+	TimeOver = true;
+	Finished = true;
+	ShowMessage('&#x0423;&#x0440;&#x043E;&#x043A; &#x0437;&#x0430;&#x043A;&#x0456;&#x043D;&#x0447;&#x0435;&#x043D;&#x043E;:)!');
+//Set all remaining scores to 0
+	for (var QNum=0; QNum<State.length; QNum++){
+		if (State[QNum] != null){
+			if (State[QNum][0] < 0){
+				State[QNum][0] = 0;
+			}
+		}
+	}
+	CheckFinished();
+}
+//CORE CODE FOR CHECKING SHORT ANSWER GUESSES AGAINST ANSWER ARRAYS
+var CaseSensitive = true;
+var ShowAlsoCorrect = true;
+var PleaseEnter = 'Please enter a guess.';
+var HybridTries = 2;
+var PartlyIncorrect = '&#x0412;&#x0456;&#x0434;&#x043F;&#x043E;&#x0432;&#x0456;&#x0434;&#x044C; &#x0432;&#x0456;&#x0440;&#x043D;&#x0430; &#x0447;&#x0430;&#x0441;&#x0442;&#x043A;&#x043E;&#x0432;&#x043E;: ';
+var CorrectList = '&#x041F;&#x0440;&#x0430;&#x0432;&#x0438;&#x043B;&#x044C;&#x043D;&#x0438;&#x0439; &#x043F;&#x0435;&#x0440;&#x0435;&#x043A;&#x043B;&#x0430;&#x0434;: ';
+var NextCorrect = '&#x041D;&#x0430;&#x0441;&#x0442;&#x0443;&#x043F;&#x043D;&#x043E;&#x044E; &#x043B;&#x0456;&#x0442;&#x0435;&#x0440;&#x043E;&#x044E; &#x043C;&#x0430;&#x0454; &#x0431;&#x0443;&#x0442;&#x0438;: ';
+var CurrBox = null;
+function TrackFocus(BoxID){
+	InTextBox = true;
+	CurrBox = document.getElementById(BoxID);
+}
+function LeaveGap(){
+	InTextBox = false;
+}
+function TypeChars(Chars){
+	if (CurrBox != null){
+		if (CurrBox.style.display != 'none'){
+			var selObj = SelObj(CurrBox);
+			selObj.setSelText(Chars);
+		}
+	}
+}
+function CheckGuess(Guess, Answer, CaseSensitive, PercentCorrect, Feedback){
+	this.Guess = Guess;
+	this.Answer = Answer;
+	this.PercentCorrect = PercentCorrect;
+	this.Feedback = Feedback;
+	if (CaseSensitive == false){
+		this.WorkingGuess = Guess.toLowerCase();
+		this.WorkingAnswer = Answer.toLowerCase();
+	}
+	else{
+		this.WorkingGuess = Guess;
+		this.WorkingAnswer = Answer;				
+	}
+	this.Hint = '';
+	this.HintPenalty = 1/Answer.length;
+	this.CorrectStart = '';
+	this.WrongMiddle = '';
+	this.CorrectEnd = '';
+	this.PercentMatch = 0;
+	this.DoCheck();
+}
+function CheckGuess_DoCheck(){
+//Check if it's an exact match
+	if (this.WorkingAnswer == this.WorkingGuess){
+		this.PercentMatch = 100;
+		this.CorrectStart = this.Guess;
+	return;
+	}
+//Figure out how much of the beginning is correct
+	var i = 0;
+	var CorrectChars = 0;
+	while (this.WorkingAnswer.charAt(i) == this.WorkingGuess.charAt(i)){
+		i++;
+		CorrectChars++;
+	}
+//Stash the hint
+	this.Hint = this.Answer.charAt(i);
+		this.CorrectStart = this.Guess.substring(0, i);
+	//If there's more to the answer, look at the rest of it
+	if (i<this.Guess.length){
+	//Figure out how much of the end is correct
+		var j = this.WorkingGuess.length-1;
+		var k = this.WorkingAnswer.length-1;
+		while ((j>=i)&&((this.WorkingAnswer.charAt(k) == this.WorkingGuess.charAt(j))&&(CorrectChars < this.Answer.length))){
+			CorrectChars++;
+			j--;
+			k--;
+		}
+		this.CorrectEnd = this.Guess.substring(j+1, this.Guess.length);
+		this.WrongMiddle = this.Guess.substring(i, j+1);
+	}
+	if (TrimString(this.WrongMiddle).length < 1){this.WrongMiddle = '_';}
+//Calculate match score based on how much of the guess is correct
+	if (CorrectChars < this.Answer.length){
+		this.PercentMatch = Math.floor(100*CorrectChars)/this.Answer.length;
+	}
+	else{
+		this.PercentMatch = Math.floor((100 * CorrectChars)/this.Guess.length);
+	}	
+}
+CheckGuess.prototype.DoCheck = CheckGuess_DoCheck;
+
+function CheckAnswerArray(CaseSensitive){
+	this.CaseSensitive = CaseSensitive;
+	this.Answers = new Array();
+	this.Score = 0;
+	this.Feedback = '';
+	this.Hint = '';
+	this.HintPenalty = 0;
+	this.MatchedAnswerLength = 1;
+	this.CompleteMatch = false;
+	this.MatchNum = -1;
+}
+function CheckAnswerArray_AddAnswer(Guess, Answer, PercentCorrect, Feedback){
+	this.Answers.push(new CheckGuess(Guess, Answer, this.CaseSensitive, PercentCorrect, Feedback));
+}
+CheckAnswerArray.prototype.AddAnswer = CheckAnswerArray_AddAnswer;
+function CheckAnswerArray_ClearAll(){
+	this.Answers.length = 0;
+}
+CheckAnswerArray.prototype.ClearAll = CheckAnswerArray_ClearAll;
+function CheckAnswerArray_GetBestMatch(){
+//First check for a 100% match
+	for (var i=0; i<this.Answers.length; i++){
+		if (this.Answers[i].PercentMatch == 100){
+			this.Feedback = this.Answers[i].Feedback;
+			this.Score = this.Answers[i].PercentCorrect;
+			this.CompleteMatch = true;
+			this.MatchNum = i;
+			return;
+		}
+	}
+//Now check for the best alternative match
+	var PercentMatch = 0;
+	var BestMatch = -1;
+	for (i=0; i<this.Answers.length; i++){
+		if ((this.Answers[i].PercentMatch > PercentMatch)&&(this.Answers[i].PercentCorrect == 100)){
+			BestMatch = i;
+			PercentMatch = this.Answers[i].PercentMatch;
+		}
+	}
+	if (BestMatch > -1){
+		this.Score = this.Answers[BestMatch].PercentMatch;
+		this.Feedback = PartlyIncorrect + ' ';
+		this.Feedback += '<span class="PartialAnswer">' + this.Answers[BestMatch].CorrectStart;
+		this.Feedback += '<span class="Highlight">' + this.Answers[BestMatch].WrongMiddle + '</span>';
+		this.Feedback += this.Answers[BestMatch].CorrectEnd + '</span>';
+		this.Hint = '<span class="PartialAnswer">' + this.Answers[BestMatch].CorrectStart;
+		this.Hint += '<span class="Highlight">' + this.Answers[BestMatch].Hint + '</span></span>';
+		this.HintPenalty = this.Answers[BestMatch].HintPenalty;
+	}
+	else{
+		this.Score = 0;
+		this.Feedback = '';
+	}
+}
+CheckAnswerArray.prototype.GetBestMatch = CheckAnswerArray_GetBestMatch;
+function CheckShortAnswer(QNum){
+//bail if question doesn't exist or exercise finished
+	if ((State[QNum].length < 1)||(Finished == true)){return;}
+	//bail if question already complete
+	if (State[QNum][0] > -1){return;}
+//Get the guess (TrimString added to fix bug for 6.0.4.3)
+	var G = TrimString(document.getElementById('Q_' + QNum + '_Guess').value);
+	//If no guess, bail with message; no penalty
+	if (G.length < 1){
+		ShowMessage(PleaseEnter);
+		return;
+	}
+//Increment tries
+	State[QNum][2]++;
+	//Create a check object
+	var CA = new CheckAnswerArray(CaseSensitive);
+	CA.ClearAll();
+	for (var ANum=0; ANum<I[QNum][3].length; ANum++){
+		CA.AddAnswer(G, I[QNum][3][ANum][0], I[QNum][3][ANum][3], I[QNum][3][ANum][1]);
+	}
+	CA.GetBestMatch();
+	//Store any match in the state tracking field
+	if (State[QNum][5].length > 0){State[QNum][5] += ' | ';}
+	if (CA.MatchNum > -1){
+		State[QNum][5] += String.fromCharCode(65+CA.MatchNum);
+	}
+//Else store the student's answer
+	else{
+		State[QNum][5] += G;
+	}
+//Add the percent correct value for this answer to the Q State (works for all
+//situations, wrong or right)
+	State[QNum][3] += CA.Score;
+	//Now branch, based on the nature of the match
+//Is it a complete match?
+	if (CA.CompleteMatch == true){
+		//Is it with a wrong answer, or a right answer?
+		if (CA.Score == 100){
+//It's right
+			CalculateShortAnsQuestionScore(QNum);
+		//New for 6.2.2.0
+			var QsDone = CheckQuestionsCompleted();
+		//Get correct answer list if required, assuming there are any other correct alternatives
+			if (ShowAlsoCorrect == true){
+				var AlsoCorrectList = GetCorrectList(QNum, G, false);
+				if (AlsoCorrectList.length > 0){
+					CA.Feedback += '<br />' + CorrectList + '<br />' + AlsoCorrectList;
+				}
+			}	
+		//Get the overall score and add it to the feedback
+			if (ContinuousScoring == true){
+				CalculateOverallScore();
+				CA.Feedback += '<br />' + YourScoreIs + ' ' + Score + '%.' + '<br />' + QsDone;
+				WriteToInstructions(YourScoreIs + ' ' + Score + '%.' + '<br />' + QsDone);
+			}
+			else{
+				WriteToInstructions(QsDone);
+			}
+			ShowMessage(CA.Feedback);
+//Put the answer in
+			ReplaceGuessBox(QNum, G);
+			CheckFinished();
+			return;
+		}
+	}
+	//Otherwise, it's a match to a predicted wrong/partially correct, or a partial
+//match to a right answer
+	if (CA.Feedback.length < 1){CA.Feedback = DefaultWrong;}
+//Remove any previous score unless exercise is finished (6.0.3.8+)
+	if (Finished == false){
+		WriteToInstructions(strInstructions);
+	}	
+	ShowMessage(CA.Feedback);
+//If necessary, switch a hybrid question to m/c
+	if (State[QNum][2] >= HybridTries){
+		SwitchHybridDisplay(QNum);
+	}
+}
+function CalculateShortAnsQuestionScore(QNum){
+	var Tries = State[QNum][2] + State[QNum][4]; //include tries and hint penalties;
+	var PercentCorrect = State[QNum][3];
+	var HintPenalties = State[QNum][4];
+//Make sure it's not already complete
+	if (State[QNum][0] < 0){
+		if (HintPenalties >= 1){
+			State[QNum][0] = 0;
+		}
+		else{
+			State[QNum][0] = (PercentCorrect/(100*Tries));
+		}
+		if (State[QNum][0] < 0){
+			State[QNum][0] = 0;
+		}
+	}
+}
+function SwitchHybridDisplay(QNum){
+	if (document.getElementById('Q_' + QNum + '_Hybrid_MC') != null){
+		document.getElementById('Q_' + QNum + '_Hybrid_MC').style.display = '';
+		if (document.getElementById('Q_' + QNum + '_SA') != null){
+			document.getElementById('Q_' + QNum + '_SA').style.display = 'none';
+		}
+	}
+}
+function GetCorrectArray(QNum){
+	var Result = new Array();
+	for (var ANum=0; ANum<I[QNum][3].length; ANum++){
+		if (I[QNum][3][ANum][2] == 1){ //This is an acceptable correct answer
+			Result.push(I[QNum][3][ANum][0]);
+		}
+	}	
+	return Result;
+}
+function GetCorrectList(QNum, Answer, IncludeAnswer){
+	var As = GetCorrectArray(QNum);
+	var Result = '';
+	for (var ANum=0; ANum<As.length; ANum++){
+		if ((IncludeAnswer == true)||(As[ANum] != Answer)){
+			Result += As[ANum] + '<br />';
+		}
+	}
+	return Result;
+}
+function GetFirstCorrectAnswer(QNum){
+	var As = GetCorrectArray(QNum);
+	if (As.length > 0){
+		return As[0];
+	}
+	else{
+		return '';
+	}
+}
+function ReplaceGuessBox(QNum, Ans){
+	if (document.getElementById('Q_' + QNum + '_SA') != null){
+		var El = document.getElementById('Q_' + QNum + '_SA');
+		while (El.childNodes.length > 0){
+			El.removeChild(El.childNodes[0]);
+		}
+		var A = document.createElement('span');
+		A.setAttribute('class', 'Answer');
+		var T = document.createTextNode(Ans);
+		A.appendChild(T);
+		El.appendChild(A);
+	}
+}
+function ShowAnswers(QNum){
+//bail if question doesn't exist or exercise finished
+	if ((State[QNum].length < 1)||(Finished == true)){return;}
+	
+//Get the answer list to display
+	var Ans = GetCorrectList(QNum, '', false);
+	Ans = CorrectList + '<br />' + Ans;
+	//Display feedback
+	ShowMessage(Ans);
+	
+//Set the score for this question to 0 if no score yet 
+	if (State[QNum][0] < 1){
+		State[QNum][0] = 0;
+	}
+//Get the first correct answer
+	var FirstAns = GetFirstCorrectAnswer(QNum);
+//Replace the textbox
+	ReplaceGuessBox(QNum, FirstAns);
+	//New for 6.2.2.0: Get scores and feedback
+	var QsDone = CheckQuestionsCompleted();
+		if (ContinuousScoring == true){
+		CalculateOverallScore();
+		WriteToInstructions(YourScoreIs + ' ' + Score + '%.' + '<br />' + QsDone);
+	}
+	//This may be the last, so check finished status
+	CheckFinished();
+}
+function ShowHint(QNum){
+//bail if question doesn't exist or exercise finished
+	if ((State[QNum].length < 1)||(Finished == true)){return;}
+	//bail if question already complete
+	if (State[QNum][0] > -1){return;}
+//Get the guess
+	var G = document.getElementById('Q_' + QNum + '_Guess').value;
+	//If no guess, give the first correct bit
+	if (G.length < 1){
+		var Ans = GetFirstCorrectAnswer(QNum);
+		var Hint = Ans.charAt(0);
+		ShowMessage(NextCorrect + '<br />' + Hint);
+//Penalty for hint
+		State[QNum][4] += (1/Ans.length);
+		return;
+	}
+//Increment tries
+	State[QNum][2]++;
+	//Create a check object
+	var CA = new CheckAnswerArray(CaseSensitive);
+	CA.ClearAll();
+	for (var ANum=0; ANum<I[QNum][3].length; ANum++){
+//Use only correct answers
+		if (I[QNum][3][ANum][2] == 1){
+			CA.AddAnswer(G, I[QNum][3][ANum][0], I[QNum][3][ANum][3], I[QNum][3][ANum][1]);
+		}
+	}
+	CA.GetBestMatch();
+	if (CA.CompleteMatch == true){
+//It's right!
+		CheckShortAnswer(QNum);
+		return;
+	}
+	else{
+		if (CA.Hint.length > 0){
+			ShowMessage(NextCorrect + '<br />' + CA.Hint);
+			State[QNum][4] += CA.HintPenalty;
+		}
+		else{
+			ShowMessage(DefaultWrong + '<br />' + NextCorrect + '<br />' + GetFirstCorrectAnswer(QNum).charAt(0));
+		}
+	}
+}
+//CODE FOR HANDLING TIMER
+//Timer code
+var Seconds = 1200;
+var Interval = null;
+function StartTimer(){
+	Interval = window.setInterval('DownTime()',1000);
+	document.getElementById('TimerText').style.display = 'inline';
+}
+function DownTime(){
+	var ss = Seconds % 60;
+	if (ss<10){
+		ss='0' + ss + '';
+	}
+	var mm = Math.floor(Seconds / 60);
+	if (document.getElementById('Timer') == null){
+		return;
+	}
+	document.getElementById('TimerText').innerHTML = mm + ':' + ss;
+	if (Seconds < 1){
+		window.clearInterval(Interval);
+		TimeOver = true;
+		TimesUp();
+	}
+	Seconds--;
+}
+
+
+
+</script>
+
+
+</head>
+
+<body onload="StartUp()" id="TheBody" onunload="CheckLMSFinish()">
+
+
+<div class="Titles">
+	<h2 class="ExerciseTitle">Reported Speech</h2>
+
+
+<div id="Timer"><span id="TimerText">&#160;&#160;</span></div>
+
+
+</div>
+
+<div id="InstructionsDiv" class="StdDiv">
+	<div id="Instructions">Тут такі ж речення, що були у тренувальних вправах.</div>
+</div>
+
+
+<div id="ContainerDiv">
+
+
+
+<div class="ExerciseContainer">
+
+<div id="QNav" class="QuestionNavigation">
+
+<p style="text-align: right;">
+<button id="ShowMethodButton" class="FuncButton" onclick="ShowHideQuestions(); return false;">всі зразу</button>
+</p>
+
+<div id="OneByOneReadout">
+<button id="PrevQButton" class="FuncButton" onclick="ChangeQ(-1); return false;">попереднє</button>
+
+<span id="QNumReadout" class="QNum">&#160;</span>
+
+<button id="NextQButton" class="FuncButton" onclick="ChangeQ(1); return false;">наступне</button>
+<br />
+</div>
+
+</div>
+ 
+<ol class="QuizQuestions" id="Questions">
+<li class="QuizQuestion" id="Q_0" style="display: none;"><div class="QuestionText">Rob said, ‘I am not sure.’</div><div class="ShortAnswer" id="Q_0_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_0_Guess" onfocus="TrackFocus('Q_0_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(0)">перевірка</button><button class="FuncButton" onclick="ShowHint(0)">підказка</button><button class="FuncButton" onclick="ShowAnswers(0)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_1" style="display: none;"><div class="QuestionText">Anita said, ‘It won’t be easy!’</div><div class="ShortAnswer" id="Q_1_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_1_Guess" onfocus="TrackFocus('Q_1_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(1)">перевірка</button><button class="FuncButton" onclick="ShowHint(1)">підказка</button><button class="FuncButton" onclick="ShowAnswers(1)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_2" style="display: none;"><div class="QuestionText">Emma told Tony, ‘I won’t call you.’</div><div class="ShortAnswer" id="Q_2_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_2_Guess" onfocus="TrackFocus('Q_2_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(2)">перевірка</button><button class="FuncButton" onclick="ShowHint(2)">підказка</button><button class="FuncButton" onclick="ShowAnswers(2)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_3" style="display: none;"><div class="QuestionText">Mark said to us, ‘We can help you.’</div><div class="ShortAnswer" id="Q_3_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_3_Guess" onfocus="TrackFocus('Q_3_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(3)">перевірка</button><button class="FuncButton" onclick="ShowHint(3)">підказка</button><button class="FuncButton" onclick="ShowAnswers(3)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_4" style="display: none;"><div class="QuestionText">‘I won’t invite my cousins,’ Kate said.</div><div class="ShortAnswer" id="Q_4_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_4_Guess" onfocus="TrackFocus('Q_4_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(4)">перевірка</button><button class="FuncButton" onclick="ShowHint(4)">підказка</button><button class="FuncButton" onclick="ShowAnswers(4)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_5" style="display: none;"><div class="QuestionText">Nick said, ‘I don’t want popcorn.’</div><div class="ShortAnswer" id="Q_5_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_5_Guess" onfocus="TrackFocus('Q_5_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(5)">перевірка</button><button class="FuncButton" onclick="ShowHint(5)">підказка</button><button class="FuncButton" onclick="ShowAnswers(5)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_6" style="display: none;"><div class="QuestionText">Sarah said, ‘I am not watching TV.’</div><div class="ShortAnswer" id="Q_6_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_6_Guess" onfocus="TrackFocus('Q_6_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(6)">перевірка</button><button class="FuncButton" onclick="ShowHint(6)">підказка</button><button class="FuncButton" onclick="ShowAnswers(6)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_7" style="display: none;"><div class="QuestionText">They said to me, ‘We didn’t see the show.’</div><div class="ShortAnswer" id="Q_7_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_7_Guess" onfocus="TrackFocus('Q_7_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(7)">перевірка</button><button class="FuncButton" onclick="ShowHint(7)">підказка</button><button class="FuncButton" onclick="ShowAnswers(7)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_8" style="display: none;"><div class="QuestionText">Leo said, ‘I haven’t changed my password.’</div><div class="ShortAnswer" id="Q_8_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_8_Guess" onfocus="TrackFocus('Q_8_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(8)">перевірка</button><button class="FuncButton" onclick="ShowHint(8)">підказка</button><button class="FuncButton" onclick="ShowAnswers(8)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_9" style="display: none;"><div class="QuestionText">She said, ‘We won’t leave early.’</div><div class="ShortAnswer" id="Q_9_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_9_Guess" onfocus="TrackFocus('Q_9_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(9)">перевірка</button><button class="FuncButton" onclick="ShowHint(9)">підказка</button><button class="FuncButton" onclick="ShowAnswers(9)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_10" style="display: none;"><div class="QuestionText">Ed told me, ‘I can’t fix your bike.’</div><div class="ShortAnswer" id="Q_10_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_10_Guess" onfocus="TrackFocus('Q_10_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(10)">перевірка</button><button class="FuncButton" onclick="ShowHint(10)">підказка</button><button class="FuncButton" onclick="ShowAnswers(10)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_11" style="display: none;"><div class="QuestionText">Tom said to Helen, ‘I may not be late.’</div><div class="ShortAnswer" id="Q_11_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_11_Guess" onfocus="TrackFocus('Q_11_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(11)">перевірка</button><button class="FuncButton" onclick="ShowHint(11)">підказка</button><button class="FuncButton" onclick="ShowAnswers(11)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_12" style="display: none;"><div class="QuestionText">‘I must go now,’ Mia said.</div><div class="ShortAnswer" id="Q_12_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_12_Guess" onfocus="TrackFocus('Q_12_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(12)">перевірка</button><button class="FuncButton" onclick="ShowHint(12)">підказка</button><button class="FuncButton" onclick="ShowAnswers(12)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_13" style="display: none;"><div class="QuestionText">My sister says, ‘I don’t love talk shows.’</div><div class="ShortAnswer" id="Q_13_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_13_Guess" onfocus="TrackFocus('Q_13_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(13)">перевірка</button><button class="FuncButton" onclick="ShowHint(13)">підказка</button><button class="FuncButton" onclick="ShowAnswers(13)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_14" style="display: none;"><div class="QuestionText">Lily will say, ‘I can do it.’</div><div class="ShortAnswer" id="Q_14_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_14_Guess" onfocus="TrackFocus('Q_14_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(14)">перевірка</button><button class="FuncButton" onclick="ShowHint(14)">підказка</button><button class="FuncButton" onclick="ShowAnswers(14)">Як правильно?</button></div></form></div></li>
+<li class="QuizQuestion" id="Q_15" style="display: none;"><div class="QuestionText">Lee has told us, ‘I don’t like your idea.’</div><div class="ShortAnswer" id="Q_15_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_15_Guess" onfocus="TrackFocus('Q_15_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(15)">перевірка</button><button class="FuncButton" onclick="ShowHint(15)">підказка</button><button class="FuncButton" onclick="ShowAnswers(15)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_16" style="display: none;"><div class="QuestionText">Ben said, ‘They hadn’t left by 2 pm.’</div><div class="ShortAnswer" id="Q_16_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_16_Guess" onfocus="TrackFocus('Q_16_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(16)">перевірка</button><button class="FuncButton" onclick="ShowHint(16)">підказка</button><button class="FuncButton" onclick="ShowAnswers(16)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_17" style="display: none;"><div class="QuestionText">‘You shouldn’t be late,’ Ann said to Ben.</div><div class="ShortAnswer" id="Q_17_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_17_Guess" onfocus="TrackFocus('Q_17_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(17)">перевірка</button><button class="FuncButton" onclick="ShowHint(17)">підказка</button><button class="FuncButton" onclick="ShowAnswers(17)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_18" style="display: none;"><div class="QuestionText">‘We used to listen to the radio,’ my parents said.</div><div class="ShortAnswer" id="Q_18_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_18_Guess" onfocus="TrackFocus('Q_18_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(18)">перевірка</button><button class="FuncButton" onclick="ShowHint(18)">підказка</button><button class="FuncButton" onclick="ShowAnswers(18)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_19" style="display: none;"><div class="QuestionText">Pam told Chris, ‘I wouldn’t buy that phone.’</div><div class="ShortAnswer" id="Q_19_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_19_Guess" onfocus="TrackFocus('Q_19_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(19)">перевірка</button><button class="FuncButton" onclick="ShowHint(19)">підказка</button><button class="FuncButton" onclick="ShowAnswers(19)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_20" style="display: none;"><div class="QuestionText">Richard told me, ‘I know the answer.’</div><div class="ShortAnswer" id="Q_20_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_20_Guess" onfocus="TrackFocus('Q_20_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(20)">перевірка</button><button class="FuncButton" onclick="ShowHint(20)">підказка</button><button class="FuncButton" onclick="ShowAnswers(20)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_21" style="display: none;"><div class="QuestionText">We told Jay, ‘We haven’t watched the quiz show.’</div><div class="ShortAnswer" id="Q_21_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_21_Guess" onfocus="TrackFocus('Q_21_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(21)">перевірка</button><button class="FuncButton" onclick="ShowHint(21)">підказка</button><button class="FuncButton" onclick="ShowAnswers(21)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_22" style="display: none;"><div class="QuestionText">I told the guys, ‘We can go to the local cinema.’</div><div class="ShortAnswer" id="Q_22_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_22_Guess" onfocus="TrackFocus('Q_22_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(22)">перевірка</button><button class="FuncButton" onclick="ShowHint(22)">підказка</button><button class="FuncButton" onclick="ShowAnswers(22)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_23" style="display: none;"><div class="QuestionText">Everybody said, ‘The team may lose the game.’</div><div class="ShortAnswer" id="Q_23_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_23_Guess" onfocus="TrackFocus('Q_23_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(23)">перевірка</button><button class="FuncButton" onclick="ShowHint(23)">підказка</button><button class="FuncButton" onclick="ShowAnswers(23)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_24" style="display: none;"><div class="QuestionText">Dad told Timmy, ‘You must do it yourself.’</div><div class="ShortAnswer" id="Q_24_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_24_Guess" onfocus="TrackFocus('Q_24_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(24)">перевірка</button><button class="FuncButton" onclick="ShowHint(24)">підказка</button><button class="FuncButton" onclick="ShowAnswers(24)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_25" style="display: none;"><div class="QuestionText">Teresa told Jack, ‘You shouldn’t be late.’</div><div class="ShortAnswer" id="Q_25_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_25_Guess" onfocus="TrackFocus('Q_25_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(25)">перевірка</button><button class="FuncButton" onclick="ShowHint(25)">підказка</button><button class="FuncButton" onclick="ShowAnswers(25)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_26" style="display: none;"><div class="QuestionText">Eddy said, ‘I used to watch soap operas.’</div><div class="ShortAnswer" id="Q_26_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_26_Guess" onfocus="TrackFocus('Q_26_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(26)">перевірка</button><button class="FuncButton" onclick="ShowHint(26)">підказка</button><button class="FuncButton" onclick="ShowAnswers(26)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_27" style="display: none;"><div class="QuestionText">The kids said, ‘We will come back.’</div><div class="ShortAnswer" id="Q_27_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_27_Guess" onfocus="TrackFocus('Q_27_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(27)">перевірка</button><button class="FuncButton" onclick="ShowHint(27)">підказка</button><button class="FuncButton" onclick="ShowAnswers(27)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_28" style="display: none;"><div class="QuestionText">Adam told Vicky, ‘You are so nice to me.’</div><div class="ShortAnswer" id="Q_28_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_28_Guess" onfocus="TrackFocus('Q_28_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(28)">перевірка</button><button class="FuncButton" onclick="ShowHint(28)">підказка</button><button class="FuncButton" onclick="ShowAnswers(28)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_29" style="display: none;"><div class="QuestionText">Tom and Jilly said, ‘We can’t fix the TV set.’</div><div class="ShortAnswer" id="Q_29_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_29_Guess" onfocus="TrackFocus('Q_29_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(29)">перевірка</button><button class="FuncButton" onclick="ShowHint(29)">підказка</button><button class="FuncButton" onclick="ShowAnswers(29)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_30" style="display: none;"><div class="QuestionText">Mom asked me, ‘Are you listening to music?’</div><div class="ShortAnswer" id="Q_30_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_30_Guess" onfocus="TrackFocus('Q_30_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(30)">перевірка</button><button class="FuncButton" onclick="ShowHint(30)">підказка</button><button class="FuncButton" onclick="ShowAnswers(30)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_31" style="display: none;"><div class="QuestionText">He asked Ann, ‘Do you like strong coffee?’</div><div class="ShortAnswer" id="Q_31_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_31_Guess" onfocus="TrackFocus('Q_31_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(31)">перевірка</button><button class="FuncButton" onclick="ShowHint(31)">підказка</button><button class="FuncButton" onclick="ShowAnswers(31)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_32" style="display: none;"><div class="QuestionText">Tom asked Anna, ‘What are you cooking?’</div><div class="ShortAnswer" id="Q_32_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_32_Guess" onfocus="TrackFocus('Q_32_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(32)">перевірка</button><button class="FuncButton" onclick="ShowHint(32)">підказка</button><button class="FuncButton" onclick="ShowAnswers(32)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_33" style="display: none;"><div class="QuestionText">I asked Sam, ‘Why aren’t you helping your sister?’</div><div class="ShortAnswer" id="Q_33_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_33_Guess" onfocus="TrackFocus('Q_33_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(33)">перевірка</button><button class="FuncButton" onclick="ShowHint(33)">підказка</button><button class="FuncButton" onclick="ShowAnswers(33)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_34" style="display: none;"><div class="QuestionText">Dad asked Tim, ‘Have you finished your project?’</div><div class="ShortAnswer" id="Q_34_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_34_Guess" onfocus="TrackFocus('Q_34_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(34)">перевірка</button><button class="FuncButton" onclick="ShowHint(34)">підказка</button><button class="FuncButton" onclick="ShowAnswers(34)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_35" style="display: none;"><div class="QuestionText">She asked us, ‘Where have you put the keys?’</div><div class="ShortAnswer" id="Q_35_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_35_Guess" onfocus="TrackFocus('Q_35_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(35)">перевірка</button><button class="FuncButton" onclick="ShowHint(35)">підказка</button><button class="FuncButton" onclick="ShowAnswers(35)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_36" style="display: none;"><div class="QuestionText">We told Dad, ‘We are cleaning the kitchen.’</div><div class="ShortAnswer" id="Q_36_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_36_Guess" onfocus="TrackFocus('Q_36_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(36)">перевірка</button><button class="FuncButton" onclick="ShowHint(36)">підказка</button><button class="FuncButton" onclick="ShowAnswers(36)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_37" style="display: none;"><div class="QuestionText">The teacher asked us, ‘Are you writing the test?’</div><div class="ShortAnswer" id="Q_37_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_37_Guess" onfocus="TrackFocus('Q_37_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(37)">перевірка</button><button class="FuncButton" onclick="ShowHint(37)">підказка</button><button class="FuncButton" onclick="ShowAnswers(37)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_38" style="display: none;"><div class="QuestionText">Ben told his mom, ‘I don’t eat fast food.’</div><div class="ShortAnswer" id="Q_38_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_38_Guess" onfocus="TrackFocus('Q_38_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(38)">перевірка</button><button class="FuncButton" onclick="ShowHint(38)">підказка</button><button class="FuncButton" onclick="ShowAnswers(38)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_39" style="display: none;"><div class="QuestionText">Richard said to me, ‘I know the answer.’</div><div class="ShortAnswer" id="Q_39_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_39_Guess" onfocus="TrackFocus('Q_39_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(39)">перевірка</button><button class="FuncButton" onclick="ShowHint(39)">підказка</button><button class="FuncButton" onclick="ShowAnswers(39)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_40" style="display: none;"><div class="QuestionText">‘You are so nice to me!’ Adam told Vicky.</div><div class="ShortAnswer" id="Q_40_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_40_Guess" onfocus="TrackFocus('Q_40_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(40)">перевірка</button><button class="FuncButton" onclick="ShowHint(40)">підказка</button><button class="FuncButton" onclick="ShowAnswers(40)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_41" style="display: none;"><div class="QuestionText">The boys said, ‘We aren’t playing football.’</div><div class="ShortAnswer" id="Q_41_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_41_Guess" onfocus="TrackFocus('Q_41_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(41)">перевірка</button><button class="FuncButton" onclick="ShowHint(41)">підказка</button><button class="FuncButton" onclick="ShowAnswers(41)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_42" style="display: none;"><div class="QuestionText">Kate told me, ‘I am reading your book.’</div><div class="ShortAnswer" id="Q_42_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_42_Guess" onfocus="TrackFocus('Q_42_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(42)">перевірка</button><button class="FuncButton" onclick="ShowHint(42)">підказка</button><button class="FuncButton" onclick="ShowAnswers(42)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_43" style="display: none;"><div class="QuestionText">My brother said to us, ‘I am not doing my homework.’</div><div class="ShortAnswer" id="Q_43_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_43_Guess" onfocus="TrackFocus('Q_43_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(43)">перевірка</button><button class="FuncButton" onclick="ShowHint(43)">підказка</button><button class="FuncButton" onclick="ShowAnswers(43)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_44" style="display: none;"><div class="QuestionText">The teacher asked me, ‘Where do you live?’</div><div class="ShortAnswer" id="Q_44_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_44_Guess" onfocus="TrackFocus('Q_44_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(44)">перевірка</button><button class="FuncButton" onclick="ShowHint(44)">підказка</button><button class="FuncButton" onclick="ShowAnswers(44)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_45" style="display: none;"><div class="QuestionText">My friends said, ‘We haven’t bought the tickets yet.’</div><div class="ShortAnswer" id="Q_45_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_45_Guess" onfocus="TrackFocus('Q_45_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(45)">перевірка</button><button class="FuncButton" onclick="ShowHint(45)">підказка</button><button class="FuncButton" onclick="ShowAnswers(45)">Як правильно?</button></div></form></div></li>
+
+<li class="QuizQuestion" id="Q_46" style="display: none;"><div class="QuestionText">My friend said, ‘I haven’t bought the ticket yet.’</div><div class="ShortAnswer" id="Q_46_SA"><form method="post" autocomplete="off" onsubmit="return false;"><div><textarea autocomplete="off" id="Q_46_Guess" onfocus="TrackFocus('Q_46_Guess')" onblur="LeaveGap()" class="ShortAnswerBox" cols="29" rows="2"></textarea><br /><br /><button class="FuncButton" onclick="CheckShortAnswer(46)">перевірка</button><button class="FuncButton" onclick="ShowHint(46)">підказка</button><button class="FuncButton" onclick="ShowAnswers(46)">Як правильно?</button></div></form></div></li>
+
+</ol>
+
+
+
+</div>
+
+</div>
+
+<div class="Feedback" id="FeedbackDiv">
+<div class="FeedbackText" id="FeedbackContent"></div>
+<button id="FeedbackOKButton" class="FuncButton" onclick="HideFeedback(); return false;">&#160;OK&#160;</button>
+</div>
+
+<!-- BeginBottomNavButtons -->
+
+
+<div class="NavButtonBar" id="BottomNavBar">
+
+
+
+<button class="NavButton" onclick="location='index.html'; return false;"> &#x043D;&#x0430; &#x043F;&#x043E;&#x0447;&#x0430;&#x0442;&#x043E;&#x043A; </button>
+
+</div>
+<script>
+(function () {
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz23O8fMN7e4StQ18PuNt9EXiQ0miyBpHRhfOYkCiDGujYlPKoi9yFOIFa_LTSB1aORiA/exec';
+
+   const studentName = localStorage.getItem('studentName') || 'Не вказано';
+  const studentClass = localStorage.getItem('studentClass') || 'Не вказано';
+
+  const answersLog = {};
+  let resultsSent = false;
+
+  // 1. Нормалізація всіх видів апострофів на прямий '
+  function normalizeApostrophes(str) {
+    if (typeof str !== 'string') return str;
+    return str.replace(/[\u2018\u2019\u02BC\u0060\u00B4]/g, "'");
+  }
+
+  if (typeof I !== 'undefined' && Array.isArray(I)) {
+    for (let q = 0; q < I.length; q++) {
+      if (I[q] && Array.isArray(I[q][3])) {
+        for (let a = 0; a < I[q][3].length; a++) {
+          if (I[q][3][a] && typeof I[q][3][a][0] === 'string') {
+            I[q][3][a][0] = normalizeApostrophes(I[q][3][a][0]);
+          }
+        }
+      }
+    }
+  }
+
+  document.addEventListener('input', function (e) {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+      const start = e.target.selectionStart;
+      const end = e.target.selectionEnd;
+      const normalized = normalizeApostrophes(e.target.value);
+      if (e.target.value !== normalized) {
+        e.target.value = normalized;
+        e.target.setSelectionRange(start, end);
+      }
+    }
+  });
+
+  // 2. Попередження при закритті/оновленні сторінки
+  function handleBeforeUnload(e) {
+    if (!resultsSent && Object.keys(answersLog).length > 0) {
+      e.preventDefault();
+      e.returnValue = '';
+      return '';
+    }
+  }
+  window.addEventListener('beforeunload', handleBeforeUnload);
+
+  // 3. Захист від копіювання та вставки
+  document.addEventListener('copy', e => e.preventDefault());
+  document.addEventListener('cut', e => e.preventDefault());
+  document.addEventListener('paste', e => e.preventDefault());
+  document.addEventListener('contextmenu', e => e.preventDefault());
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && ['c', 'v', 'x', 'a', 'u'].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+    }
+  });
+
+  // 4. Збереження відповіді з урахуванням реального ID питання
+  function saveQuestionData(qNum, usedHint) {
+    const qBlock = document.getElementById('Q_' + qNum);
+    if (!qBlock) return;
+
+    const qTextEl = qBlock.querySelector('.QuestionText');
+    const qText = qTextEl ? qTextEl.innerText.replace(/\s+/g, ' ').trim() : '';
+
+    const inputEl = document.getElementById('Q_' + qNum + '_Guess') || qBlock.querySelector('input[type="text"], textarea');
+    const spanAnsEl = qBlock.querySelector('.Answer');
+
+    let currentAnswer = '';
+    if (inputEl) {
+      currentAnswer = normalizeApostrophes(inputEl.value.trim());
+    } else if (answersLog[qNum] && answersLog[qNum].answer !== '(не введено)') {
+      currentAnswer = answersLog[qNum].answer;
+    } else if (spanAnsEl) {
+      currentAnswer = spanAnsEl.innerText.trim();
+    }
+
+    const studentAnswer = currentAnswer || '(не введено)';
+    const prevHint = answersLog[qNum] ? answersLog[qNum].hint : false;
+    const coreHintPenalty = (typeof State !== 'undefined' && State[qNum] && State[qNum][4] > 0);
+
+    answersLog[qNum] = {
+      question: qText,
+      answer: studentAnswer,
+      hint: Boolean(usedHint || prevHint || coreHintPenalty)
+    };
+  }
+
+  // Надійне перехоплення кліків по кнопках "Підказка" та "Показати відповідь"
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('button, input[type="button"]');
+    if (!btn) return;
+    const onclickAttr = btn.getAttribute('onclick') || '';
+    const match = onclickAttr.match(/(?:ShowAnswers|ShowHint)\s*\(\s*(\d+)\s*\)/);
+    if (match) {
+      const qNum = Number(match[1]);
+      if (!isNaN(qNum)) {
+        saveQuestionData(qNum, true);
+      }
+    }
+  }, true);
+
+  // 5. Відправка результатів у Google Таблицю
+  function sendToGoogleSheet() {
+    if (resultsSent) return;
+    resultsSent = true;
+    window.removeEventListener('beforeunload', handleBeforeUnload);
+
+    const visibleQBlocks = Array.from(document.querySelectorAll('li.QuizQuestion[id^="Q_"]'));
+    const qNumbers = visibleQBlocks
+      .map(el => Number(el.id.replace('Q_', '')))
+      .filter(n => !isNaN(n));
+
+    qNumbers.forEach(qNum => {
+      saveQuestionData(qNum, false);
+    });
+
+    const targetList = qNumbers.length > 0
+      ? qNumbers
+      : Object.keys(answersLog).map(Number).sort((a, b) => a - b);
+
+    let totalPoints = 0;
+    const totalQuestions = targetList.length || 10;
+
+    const sentencesList = targetList.map(qNum => {
+      const item = answersLog[qNum] || { question: '', answer: '(не введено)', hint: false };
+      let statusMark = '❌';
+
+      const usedHint = item.hint || (typeof State !== 'undefined' && State[qNum] && State[qNum][4] > 0);
+
+      if (usedHint) {
+        statusMark = '👁️ (підказка)';
+      } else if (typeof State !== 'undefined' && State[qNum] && State[qNum][0] > 0) {
+        totalPoints += State[qNum][0];
+        statusMark = State[qNum][0] === 1 ? '✅' : '✅ (' + Math.round(State[qNum][0] * 100) + '%)';
+      }
+
+      return item.question + ' → ' + item.answer + ' ' + statusMark;
+    });
+
+    const finalScore = Math.round((totalPoints / totalQuestions) * 100) + '%';
+
+    const payload = {
+      name: studentName,
+      studentClass: studentClass,
+      score: finalScore,
+      sentencesList: sentencesList
+    };
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).catch(err => console.error('Помилка відправки:', err));
+  }
+
+  window.addEventListener('load', function () {
+    document.querySelectorAll('input, textarea').forEach(el => {
+      el.setAttribute('translate', 'no');
+      el.classList.add('notranslate');
+      el.addEventListener('paste', e => e.preventDefault());
+      el.addEventListener('drop', e => e.preventDefault());
+    });
+
+    if (typeof window.ChangeQ === 'function') {
+      const origChangeQ = window.ChangeQ;
+      window.ChangeQ = function () {
+        if (typeof QArray !== 'undefined' && typeof CurrQNum !== 'undefined' && QArray[CurrQNum]) {
+          const realQNum = Number(QArray[CurrQNum].id.replace('Q_', ''));
+          if (!isNaN(realQNum)) {
+            saveQuestionData(realQNum, false);
+          }
+        }
+        return origChangeQ.apply(this, arguments);
+      };
+    }
+
+    if (typeof window.CheckShortAnswer === 'function') {
+      const origCheckShortAnswer = window.CheckShortAnswer;
+      window.CheckShortAnswer = function (QNum) {
+        const box = document.getElementById('Q_' + QNum + '_Guess');
+        if (box) {
+          box.value = normalizeApostrophes(box.value);
+        }
+        saveQuestionData(QNum, false);
+        return origCheckShortAnswer.apply(this, arguments);
+      };
+    }
+
+    if (typeof window.ShowAnswers === 'function') {
+      const origShowAnswers = window.ShowAnswers;
+      window.ShowAnswers = function (QNum) {
+        saveQuestionData(QNum, true);
+        return origShowAnswers.apply(this, arguments);
+      };
+    }
+
+    if (typeof window.ShowHint === 'function') {
+      const origShowHint = window.ShowHint;
+      window.ShowHint = function (QNum) {
+        saveQuestionData(QNum, true);
+        return origShowHint.apply(this, arguments);
+      };
+    }
+
+    if (typeof window.CheckFinished === 'function') {
+      const origCheckFinished = window.CheckFinished;
+      window.CheckFinished = function () {
+        const res = origCheckFinished.apply(this, arguments);
+        if (typeof Finished !== 'undefined' && Finished === true) {
+          sendToGoogleSheet();
+        }
+        return res;
+      };
+    }
+  });
+})();
+</script>
+
+
+</body>
+
+</html>

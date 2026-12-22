@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uk" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" content="notranslate">
+  <title>Reported Speech</title>
+  <style>
+    :root {
+      --bg: #5c6670;
+      --card: #f4f6f8;
+      --text: #1c2228;
+      --title: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 12px 28px;
+      font-family: Geneva, Arial, sans-serif;
+      font-size: 16px;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .page {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .Titles {
+      text-align: center;
+      color: var(--title);
+      margin-bottom: 10px;
+    }
+
+    .ExerciseSubtitle {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .StdDiv,
+    .ExerciseContainer {
+      background-color: var(--card);
+      border: 1px solid #3a424a;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .menu-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #ffffff;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .menu-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    /* Запитальні — спокійний зелений */
+    .menu-btn--questions {
+      background-color: #356852;
+      border-color: #214d3a;
+      box-shadow: 0 3px 0 #214d3a;
+    }
+
+    .menu-btn--questions:hover {
+      background-color: #2b5643;
+    }
+
+    /* Заперечні — м'який бордово-червоний */
+    .menu-btn--negatives {
+      background-color: #7a2e38;
+      border-color: #5c1f28;
+      box-shadow: 0 3px 0 #5c1f28;
+    }
+
+    .menu-btn--negatives:hover {
+      background-color: #67262f;
+    }
+
+    /* Розповідні — синій */
+    .menu-btn--statements {
+      background-color: #1f4e8c;
+      border-color: #13335e;
+      box-shadow: 0 3px 0 #13335e;
+    }
+
+    .menu-btn--statements:hover {
+      background-color: #183f73;
+    }
+
+    /* Фінальний тест — контрастний графітово-золотистий акцент */
+    .menu-btn--test {
+      margin-top: 6px;
+      background-color: #2b333b;
+      border-color: #14191e;
+      box-shadow: 0 3px 0 #14191e;
+      color: #ffe082;
+    }
+
+    .menu-btn--test:hover {
+      background-color: #1f252b;
+    }
+
+    #studentGate {
+      display: none;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(0, 0, 0, 0.18);
+      text-align: left;
+    }
+
+    #studentGate.is-open {
+      display: block;
+    }
+
+    .gate-hint {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .gate-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gate-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid #7a8694;
+      border-radius: 8px;
+    }
+
+    .gate-submit {
+      margin-top: 10px;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      background-color: #2c6e49;
+      border: 1px solid #1b4332;
+      border-radius: 10px;
+      box-shadow: 0 3px 0 #1b4332;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .gate-submit:hover {
+      background-color: #23583a;
+    }
+
+    .gate-submit:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .gate-error {
+      display: none;
+      margin: 8px 0 0;
+      font-size: 0.9rem;
+      color: #8a1c36;
+      font-weight: 600;
+    }
+
+    @media (min-width: 600px) {
+      body {
+        padding: 24px;
+        font-size: 18px;
+      }
+
+      .gate-fields {
+        flex-direction: row;
+      }
+
+      #studentName {
+        flex: 2;
+      }
+
+      #studentClass {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body id="TheBody">
+  <div class="page">
+    <div class="Titles">
+      <h3 class="ExerciseSubtitle">Reported Speech</h3>
+    </div>
+
+    <div id="InstructionsDiv" class="StdDiv">
+      <div id="Instructions">Якщо ти впевнений у своїх знаннях з цієї теми - можеш відразу здавати тест, інша кнопка дасть тобі можливість спочатку перечитати правила та потренувати деякі їх нюанси.</div>
+    </div>
+
+    <div id="ContainerDiv">
+      <div class="ExerciseContainer">
+        <div class="btn-group">
+                    <button type="button" class="menu-btn menu-btn--statements" onclick="location.href='rules.html'">дивитись правила і тенуватись</button>
+          <button type="button" id="openTestGateBtn" class="menu-btn menu-btn--test">
+            я все знаю і хочу оцінку
+          </button>
+        </div>
+
+        <div id="studentGate" aria-live="polite">
+          <p class="gate-hint">введи своє ім'я та клас і натисни ENTER</p>
+          <div class="gate-fields">
+            <input
+              type="text"
+              id="studentName"
+              class="gate-input"
+              placeholder="Ім'я та прізвище"
+              autocomplete="name"
+            >
+            <input
+              type="text"
+              id="studentClass"
+              class="gate-input"
+              placeholder="Клас (наприклад, 2)"
+              autocomplete="off"
+            >
+          </div>
+          <button type="button" id="enterTestBtn" class="gate-submit">ENTER</button>
+          <p id="gateError" class="gate-error">Заповни і ім'я, і клас, а потім натисни ENTER.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TEST_PAGE_URL = 'test.htm';
+
+    const openGateBtn = document.getElementById('openTestGateBtn');
+    const enterTestBtn = document.getElementById('enterTestBtn');
+    const gate = document.getElementById('studentGate');
+    const nameInput = document.getElementById('studentName');
+    const classInput = document.getElementById('studentClass');
+    const errorEl = document.getElementById('gateError');
+
+    openGateBtn.addEventListener('click', () => {
+      gate.classList.add('is-open');
+      nameInput.focus();
+    });
+
+    function validateAndGo() {
+      const studentName = nameInput.value.trim();
+      const studentClass = classInput.value.trim();
+
+      if (!studentName || !studentClass) {
+        errorEl.style.display = 'block';
+        if (!studentName) nameInput.focus();
+        else classInput.focus();
+        return;
+      }
+
+      errorEl.style.display = 'none';
+      localStorage.setItem('studentName', studentName);
+      localStorage.setItem('studentClass', studentClass);
+      window.location.href = TEST_PAGE_URL;
+    }
+
+    function handleEnterKey(e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      validateAndGo();
+    }
+
+    nameInput.addEventListener('keydown', handleEnterKey);
+    classInput.addEventListener('keydown', handleEnterKey);
+    enterTestBtn.addEventListener('click', validateAndGo);
+  </script>
+</body>
+</html>
